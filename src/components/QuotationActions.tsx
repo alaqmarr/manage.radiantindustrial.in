@@ -299,7 +299,7 @@ export function QuotationActions({
         <button
           type="button"
           onClick={() => setIsConfirmModalOpen(true)}
-          className="flex items-center gap-1.5 px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold rounded-lg shadow-xs transition-all cursor-pointer"
+          className="flex items-center gap-1.5 px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold rounded-lg shadow-xs transition-colors cursor-pointer"
           title="Select which items and quantities were confirmed by the client"
         >
           <CheckSquare className="w-4 h-4 text-white" />
@@ -323,7 +323,7 @@ export function QuotationActions({
                 }
                 router.push(`/purchase-orders/new?quotationId=${quotation.id}`)
               }}
-              className={`flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-lg transition-all border ${
+              className={`flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-lg transition-colors border ${
                 isFullyOrdered
                   ? "bg-slate-100 text-slate-400 border-slate-200 cursor-not-allowed"
                   : "bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border-emerald-200"
@@ -337,7 +337,7 @@ export function QuotationActions({
               <button
                 type="button"
                 onClick={() => setIsSmartSplitModalOpen(true)}
-                className="flex items-center gap-1.5 px-3.5 py-2 bg-orange-50 hover:bg-orange-100 text-orange-700 border border-orange-200 text-xs font-semibold rounded-lg transition-all cursor-pointer shadow-2xs"
+                className="flex items-center gap-1.5 px-3.5 py-2 bg-orange-50 hover:bg-orange-100 text-orange-700 border border-orange-200 text-xs font-semibold rounded-lg transition-colors cursor-pointer shadow-2xs"
                 title="Split quotation items across multiple vendors and generate all POs in one click"
               >
                 <Layers className="w-4 h-4 text-orange-600" />
@@ -392,7 +392,7 @@ export function QuotationActions({
         <button 
           onClick={handlePrint}
           title={`Auto-filename: ${pdfFilename}.pdf`}
-          className="flex items-center gap-1.5 px-4 py-2 bg-brand-orange hover:bg-brand-orange-dark text-white text-xs font-semibold rounded-lg shadow-sm transition-all active:scale-95 cursor-pointer"
+          className="flex items-center gap-1.5 px-4 py-2 bg-brand-orange hover:bg-brand-orange-dark text-white text-xs font-semibold rounded-lg shadow-sm btn-press transition-colors cursor-pointer"
         >
           <Printer className="w-4 h-4 text-white" />
           <span className="text-white">Print / Save PDF</span>

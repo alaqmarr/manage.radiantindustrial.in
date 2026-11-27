@@ -181,16 +181,16 @@ export default async function AccountsPage() {
         </div>
       </div>
 
-      {/* Layman Guide Banner */}
-      <div className="bg-violet-50/70 border border-violet-200 rounded-xl p-4 flex items-start gap-3">
-        <div className="w-8 h-8 rounded-lg bg-violet-600 text-white flex items-center justify-center shrink-0 mt-0.5">
+      {/* Guide Banner */}
+      <div className="bg-orange-50/70 border border-orange-200 rounded-xl p-4 flex items-start gap-3">
+        <div className="w-8 h-8 rounded-lg bg-orange-600 text-white flex items-center justify-center shrink-0 mt-0.5">
           <Info className="w-4 h-4" />
         </div>
         <div>
-          <h2 className="text-xs font-bold uppercase tracking-wider text-violet-950">
-            How Accounts & Ledger Works
+          <h2 className="text-xs font-bold uppercase tracking-wider text-slate-900">
+            How Accounts &amp; Ledger Works
           </h2>
-          <p className="text-xs text-violet-900 mt-0.5 leading-relaxed">
+          <p className="text-xs text-slate-700 mt-0.5 leading-relaxed">
             <strong>Receivables (Money In):</strong> Automatically calculated from Accepted/Completed{" "}
             <Link href="/quotations" className="underline font-semibold">Client Quotations</Link> (including GST).{" "}
             <strong>Payables (Money Out):</strong> Automatically calculated from Issued/Delivered{" "}

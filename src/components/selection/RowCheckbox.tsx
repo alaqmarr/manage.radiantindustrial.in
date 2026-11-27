@@ -10,6 +10,7 @@ export function RowCheckbox({ id }: { id: string }) {
   return (
     <input
       type="checkbox"
+      aria-label={isSelected ? `Deselect item ${id}` : `Select item ${id}`}
       className="w-4 h-4 rounded border-slate-300 bg-white text-orange-600 focus:ring-orange-500 cursor-pointer accent-orange-600"
       checked={isSelected}
       onChange={() => toggleId(id)}

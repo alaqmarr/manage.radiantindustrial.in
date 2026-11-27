@@ -1620,7 +1620,7 @@ export function QuotationForm({
         {activeItem && (
           <div
             onKeyDown={handleDockKeyDown}
-            className="bg-gradient-to-br from-orange-50/80 via-white to-amber-50/40 border-2 border-orange-300 rounded-xl p-4 shadow-sm transition-all"
+            className="bg-gradient-to-br from-orange-50/80 via-white to-amber-50/40 border-2 border-orange-300 rounded-xl p-4 shadow-sm transition-[border-color,box-shadow]"
           >
             <div className="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-orange-200/70">
               <div className="flex items-center gap-2 min-w-0 flex-1 flex-wrap">
@@ -2341,7 +2341,7 @@ export function QuotationForm({
               type="button"
               onClick={() => handleSubmit("PENDING")}
               disabled={isSubmitting}
-              className="flex items-center justify-center gap-2 px-6 py-2 bg-orange-600 hover:bg-orange-700 text-white text-sm font-semibold rounded-lg shadow-xs transition-all disabled:opacity-50 cursor-pointer"
+              className="flex items-center justify-center gap-2 px-6 py-2 bg-orange-600 hover:bg-orange-700 text-white text-sm font-semibold rounded-lg shadow-xs transition-colors disabled:opacity-50 cursor-pointer"
             >
               {isSubmitting ? (
                 <Loader2 className="w-4 h-4 animate-spin text-white" />

@@ -420,6 +420,9 @@ export function SmartMultiPoModal({
       }}
     >
       <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="smart-multi-po-title"
         className="bg-white border border-slate-200 rounded-2xl shadow-2xl w-full max-w-6xl max-h-[92vh] flex flex-col overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
@@ -431,7 +434,7 @@ export function SmartMultiPoModal({
                 <Layers className="w-3 h-3 text-orange-600" />
                 Smart Multi-Vendor PO Split
               </span>
-              <h3 className="text-base font-bold text-slate-900">
+              <h3 id="smart-multi-po-title" className="text-base font-bold text-slate-900">
                 Split &amp; Generate Vendor POs — Quotation #{formatShortId(quotation.id)}
               </h3>
             </div>
@@ -442,6 +445,7 @@ export function SmartMultiPoModal({
           {!isSubmitting && (
             <button
               type="button"
+              aria-label="Close modal"
               onClick={onClose}
               className="p-1.5 text-slate-400 hover:text-slate-700 hover:bg-slate-200/60 rounded-lg transition-colors"
             >
@@ -708,7 +712,7 @@ export function SmartMultiPoModal({
                                           kv.supplierId
                                         )
                                       }
-                                      className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-medium border transition-all cursor-pointer ${
+                                      className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-medium border transition-colors cursor-pointer ${
                                         isSelected
                                           ? "bg-orange-50 text-orange-800 border-orange-300 font-bold"
                                           : "bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100"
@@ -890,7 +894,7 @@ export function SmartMultiPoModal({
                 unassignedRows.length > 0
               }
               onClick={() => handleSubmit("DRAFT")}
-              className="flex items-center gap-1.5 px-4 py-2.5 bg-white hover:bg-slate-100 disabled:opacity-50 text-slate-800 border border-slate-300 rounded-xl text-xs font-bold shadow-2xs transition-all cursor-pointer"
+              className="flex items-center gap-1.5 px-4 py-2.5 bg-white hover:bg-slate-100 disabled:opacity-50 text-slate-800 border border-slate-300 rounded-xl text-xs font-bold shadow-2xs transition-colors cursor-pointer"
             >
               {isSubmitting && submittingMode === "DRAFT" ? (
                 <Loader2 className="w-4 h-4 animate-spin text-slate-700" />
@@ -908,7 +912,7 @@ export function SmartMultiPoModal({
                 unassignedRows.length > 0
               }
               onClick={() => handleSubmit("ISSUED")}
-              className="flex items-center gap-1.5 px-5 py-2.5 bg-orange-600 hover:bg-orange-700 disabled:opacity-50 text-white rounded-xl text-xs font-bold shadow-sm transition-all cursor-pointer"
+              className="flex items-center gap-1.5 px-5 py-2.5 bg-orange-600 hover:bg-orange-700 disabled:opacity-50 text-white rounded-xl text-xs font-bold shadow-sm transition-colors cursor-pointer"
             >
               {isSubmitting && submittingMode === "ISSUED" ? (
                 <Loader2 className="w-4 h-4 animate-spin text-white" />

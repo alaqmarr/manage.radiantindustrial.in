@@ -1,4 +1,4 @@
-import type { Metadata } from "next"
+import type { Metadata, Viewport } from "next"
 import { Outfit, Montserrat } from "next/font/google"
 import "./globals.css"
 import { Toaster } from "sileo"
@@ -21,6 +21,14 @@ export const metadata: Metadata = {
   description: "Enterprise Resource & Supply Chain Management System",
 }
 
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  interactiveWidget: "resizes-content",
+  themeColor: "#ffffff",
+}
+
 export default function RootLayout({
   children,
 }: {
@@ -28,7 +36,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body className={`${outfit.variable} ${montserrat.variable} font-sans bg-slate-50 text-slate-900 min-h-screen antialiased selection:bg-orange-100 selection:text-orange-900`}>
+      <body className={`${outfit.variable} ${montserrat.variable} font-sans bg-slate-50 text-slate-900 min-h-dvh antialiased selection:bg-orange-100 selection:text-orange-950`}>
         {children}
         <Toaster
           theme="light"

@@ -123,7 +123,12 @@ export function ClientModal({ clients }: { clients: any[] }) {
               {isEditing ? "Edit Client" : "Add New Client"}
             </h2>
           </div>
-          <button onClick={close} className="p-1.5 text-slate-400 hover:text-slate-700 hover:bg-slate-200/60 rounded-lg transition-colors">
+          <button
+            type="button"
+            aria-label="Close modal"
+            onClick={close}
+            className="p-1.5 text-slate-400 hover:text-slate-700 hover:bg-slate-200/60 rounded-lg transition-colors"
+          >
             <X className="w-4 h-4" />
           </button>
         </div>
@@ -216,7 +221,7 @@ export function ClientModal({ clients }: { clients: any[] }) {
             <button 
               type="submit" 
               disabled={isSubmitting}
-              className="flex items-center gap-2 px-5 py-2 bg-orange-600 hover:bg-orange-700 shadow-xs disabled:opacity-50 text-white text-sm font-semibold rounded-lg transition-all"
+              className="flex items-center gap-2 px-5 py-2 bg-orange-600 hover:bg-orange-700 shadow-xs disabled:opacity-50 text-white text-sm font-semibold rounded-lg transition-colors"
             >
               {isSubmitting && <Loader2 className="w-4 h-4 animate-spin" />}
               {isEditing ? "Update Client" : "Save Client"}

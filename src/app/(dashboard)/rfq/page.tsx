@@ -90,7 +90,7 @@ export default async function RfqsPage(props: {
             <BatchDeleteButton deleteAction={deleteRfqs} entityName="RFQs" />
             <Link
               href="/rfq/new"
-              className="flex items-center gap-2 px-4 py-2 bg-orange-600 hover:bg-orange-700 shadow-xs text-white font-semibold rounded-lg transition-all text-sm"
+              className="flex items-center gap-2 px-4 py-2 bg-orange-600 hover:bg-orange-700 shadow-xs text-white font-semibold rounded-lg transition-colors text-sm"
             >
               <Plus className="w-4 h-4" />
               <span>Create RFQ</span>

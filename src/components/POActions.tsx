@@ -1,6 +1,6 @@
 "use client"
 import { Printer, Copy, Check, Edit, Trash2, Send, X, Loader2, CheckCircle2, XCircle, FileSpreadsheet } from "lucide-react"
-import { useState, useRef } from "react"
+import { useState, useRef, useEffect } from "react"
 import { useRouter } from "next/navigation"
 import { deletePurchaseOrder } from "@/app/actions/purchaseOrder"
 import { sendEmailAction } from "@/app/actions/email"
@@ -31,6 +31,15 @@ export function POActions({
   const [emailInput, setEmailInput] = useState("")
   const [isSending, setIsSending] = useState(false)
   const [sendResults, setSendResults] = useState<{email: string, status: 'success'|'failed', error?: string}[] | null>(null)
+
+  useEffect(() => {
+    if (!isSendModalOpen) return
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape" && !isSending) setIsSendModalOpen(false)
+    }
+    window.addEventListener("keydown", handleKeyDown)
+    return () => window.removeEventListener("keydown", handleKeyDown)
+  }, [isSendModalOpen, isSending])
 
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
   const poLabel = po.poNumber || formatShortId(po.id)
@@ -341,7 +350,7 @@ export function POActions({
               setValidEmails([po.supplier.email])
             }
           }}
-          className="flex items-center gap-1.5 px-3.5 py-2 bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold rounded-lg shadow-xs transition-all"
+          className="flex items-center gap-1.5 px-3.5 py-2 bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold rounded-lg shadow-xs transition-colors"
         >
           <Send className="w-3.5 h-3.5" />
           <span>Email PO</span>
@@ -364,7 +373,7 @@ export function POActions({
         <button 
           onClick={handlePrint}
           title={`Auto-filename: ${pdfFilename}.pdf`}
-          className="flex items-center gap-1.5 px-4 py-2 bg-brand-orange hover:bg-brand-orange-dark text-white text-xs font-semibold rounded-lg shadow-sm transition-all active:scale-95 cursor-pointer"
+          className="flex items-center gap-1.5 px-4 py-2 bg-brand-orange hover:bg-brand-orange-dark text-white text-xs font-semibold rounded-lg shadow-sm btn-press transition-colors cursor-pointer"
         >
           <Printer className="w-4 h-4 text-white" />
           <span className="text-white">Print / Save PDF</span>
@@ -529,10 +538,21 @@ export function POActions({
       </DocumentPrintPortal>
 
       {isSendModalOpen && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-900/40 backdrop-blur-xs p-4 print:hidden">
-          <div className="bg-white border border-slate-200 rounded-xl w-full max-w-xl p-6 shadow-xl relative max-h-[90vh] flex flex-col">
+        <div
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-900/40 backdrop-blur-xs p-4 print:hidden"
+          onClick={() => !isSending && setIsSendModalOpen(false)}
+        >
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label="Email Purchase Order"
+            className="bg-white border border-slate-200 rounded-xl w-full max-w-xl p-6 shadow-xl relative max-h-[90vh] flex flex-col"
+            onClick={(e) => e.stopPropagation()}
+          >
             {!isSending && (
               <button 
+                type="button"
+                aria-label="Close modal"
                 onClick={() => setIsSendModalOpen(false)}
                 className="absolute top-4 right-4 text-slate-400 hover:text-slate-700 transition-colors"
               >
@@ -555,7 +575,7 @@ export function POActions({
                 <div>
                   <label className="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-2">Recipients</label>
                   <div
-                    className="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5 flex flex-wrap gap-2 items-start min-h-[90px] focus-within:border-brand-orange focus-within:bg-white transition-all cursor-text"
+                    className="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5 flex flex-wrap gap-2 items-start min-h-[90px] focus-within:border-brand-orange focus-within:bg-white transition-colors cursor-text"
                     onClick={() => document.getElementById("po-email-input")?.focus()}
                   >
                     {validEmails.map(email => (
@@ -666,7 +686,7 @@ export function POActions({
                   </button>
                   <button 
                     onClick={handleSendEmail}
-                    className="flex items-center gap-1.5 px-5 py-2 bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold rounded-lg shadow-xs transition-all"
+                    className="flex items-center gap-1.5 px-5 py-2 bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold rounded-lg shadow-xs transition-colors"
                   >
                     <Send className="w-3.5 h-3.5" />
                     <span>Send PO Email</span>

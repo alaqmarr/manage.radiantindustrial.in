@@ -11,11 +11,18 @@ export default async function DashboardLayout({
 }: {
   children: React.ReactNode
 }) {
-  const suppliers = await prisma.supplier.findMany({ select: { id: true, name: true } })
-  const products = await prisma.product.findMany({ select: { id: true, materialCode: true, materialDescription: true, costPrice: true } })
+  const [suppliers, products] = await Promise.all([
+    prisma.supplier.findMany({ select: { id: true, name: true } }),
+    prisma.product.findMany({
+      select: { id: true, materialCode: true, materialDescription: true, costPrice: true },
+    }),
+  ])
 
   return (
-    <div className="flex bg-slate-50 min-h-screen text-slate-900 print:bg-white print:text-black print:min-h-0 print:block">
+    <div className="flex bg-slate-50 min-h-dvh text-slate-900 print:bg-white print:text-black print:min-h-0 print:block">
+      <a href="#main-content" className="skip-link print:hidden">
+        Skip to main content
+      </a>
       <DisableNumberInputScroll />
       <div className="print:hidden">
         <Sidebar />
@@ -24,11 +31,15 @@ export default async function DashboardLayout({
         <div className="print:hidden">
           <TopBar />
         </div>
-        <main className="flex-1 p-6 lg:p-8 w-full max-w-none min-w-0 print:p-0 print:m-0">
+        <main
+          id="main-content"
+          tabIndex={-1}
+          className="flex-1 p-4 sm:p-6 lg:p-8 w-full max-w-none min-w-0 outline-none pb-safe print:p-0 print:m-0"
+        >
           <div className="print:hidden">
             <CommandPalette />
           </div>
-          <div className="w-full max-w-none animate-in fade-in duration-300">
+          <div className="w-full max-w-none min-w-0">
             {children}
           </div>
         </main>

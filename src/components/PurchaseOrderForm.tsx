@@ -1022,7 +1022,7 @@ export function PurchaseOrderForm({
               type="button"
               onClick={() => handleSubmit("ISSUED")}
               disabled={isSubmitting || Boolean(selectedQuotationFulfillment?.isFullyOrdered)}
-              className="flex items-center justify-center gap-2 px-6 py-2 bg-orange-600 hover:bg-orange-700 text-white text-sm font-semibold rounded-lg shadow-xs transition-all disabled:opacity-50 cursor-pointer"
+              className="flex items-center justify-center gap-2 px-6 py-2 bg-orange-600 hover:bg-orange-700 text-white text-sm font-semibold rounded-lg shadow-xs transition-colors disabled:opacity-50 cursor-pointer"
             >
               {isSubmitting ? (
                 <Loader2 className="w-4 h-4 animate-spin text-white" />

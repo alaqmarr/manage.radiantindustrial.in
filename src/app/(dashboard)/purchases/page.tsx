@@ -201,7 +201,7 @@ export default async function PurchasesPage(props: {
             <BatchDeleteButton deleteAction={deletePurchases} entityName="purchases" />
             <Link
               href="?action=new-purchase"
-              className="flex items-center gap-2 px-4 py-2 bg-orange-600 hover:bg-orange-700 text-white text-sm font-semibold rounded-lg shadow-xs transition-all"
+              className="flex items-center gap-2 px-4 py-2 bg-orange-600 hover:bg-orange-700 text-white text-sm font-semibold rounded-lg shadow-xs transition-colors"
             >
               <Plus className="w-4 h-4 text-white" />
               <span className="text-white">Record Purchase Bill</span>

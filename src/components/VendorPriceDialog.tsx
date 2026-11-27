@@ -261,17 +261,37 @@ export function VendorPriceDialog({
   const marginPaise = spPaisePreview - cpPaisePreview
   const marginPct = spPaisePreview > 0 ? ((marginPaise / spPaisePreview) * 100).toFixed(1) : "0.0"
 
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose()
+    }
+    window.addEventListener("keydown", handleKeyDown)
+    return () => window.removeEventListener("keydown", handleKeyDown)
+  }, [onClose])
+
   return (
-    <div className="fixed inset-0 z-[70] flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
-      <div className="bg-white w-full max-w-2xl rounded-2xl border border-slate-200 shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+    <div
+      className="fixed inset-0 z-[70] flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4"
+      onClick={onClose}
+    >
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="vendor-price-dialog-title"
+        className="bg-white w-full max-w-2xl rounded-2xl border border-slate-200 shadow-2xl overflow-hidden flex flex-col max-h-[90vh]"
+        onClick={(e) => e.stopPropagation()}
+      >
         {/* Header */}
         <div className="flex items-center justify-between px-6 py-4 bg-slate-50 border-b border-slate-200">
           <div>
-            <h3 className="text-base font-bold text-slate-900">Vendor Cost & Selling Price Manager</h3>
+            <h3 id="vendor-price-dialog-title" className="text-base font-bold text-slate-900">
+              Vendor Cost &amp; Selling Price Manager
+            </h3>
             <p className="text-xs text-slate-500 mt-0.5 line-clamp-1">{productName}</p>
           </div>
           <button
             type="button"
+            aria-label="Close modal"
             onClick={onClose}
             className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-200/60 transition-colors cursor-pointer"
           >
@@ -383,7 +403,7 @@ export function VendorPriceDialog({
                               setSelectedSupplierId(s.supplierId)
                               setSelectedCp(s.costPrice)
                             }}
-                            className={`flex items-center justify-between p-3 rounded-xl border cursor-pointer transition-all ${
+                            className={`flex items-center justify-between p-3 rounded-xl border cursor-pointer transition-[background-color,border-color,box-shadow] ${
                               isSelected
                                 ? "bg-orange-50/80 border-orange-400 text-slate-900 shadow-2xs"
                                 : "bg-white border-slate-200 text-slate-700 hover:border-slate-300 hover:bg-slate-50"
@@ -576,7 +596,7 @@ export function VendorPriceDialog({
                   <button
                     type="button"
                     onClick={() => setHistoryTab("quoted")}
-                    className={`px-2.5 py-1 rounded-md text-xs font-semibold transition-all cursor-pointer ${
+                    className={`px-2.5 py-1 rounded-md text-xs font-semibold transition-colors cursor-pointer ${
                       historyTab === "quoted"
                         ? "bg-white text-slate-900 shadow-2xs"
                         : "text-slate-600 hover:text-slate-900"
@@ -587,7 +607,7 @@ export function VendorPriceDialog({
                   <button
                     type="button"
                     onClick={() => setHistoryTab("catalog")}
-                    className={`px-2.5 py-1 rounded-md text-xs font-semibold transition-all cursor-pointer ${
+                    className={`px-2.5 py-1 rounded-md text-xs font-semibold transition-colors cursor-pointer ${
                       historyTab === "catalog"
                         ? "bg-white text-slate-900 shadow-2xs"
                         : "text-slate-600 hover:text-slate-900"
@@ -685,7 +705,7 @@ export function VendorPriceDialog({
           <button
             type="button"
             onClick={handleConfirm}
-            className="px-5 py-2 rounded-lg bg-orange-600 hover:bg-orange-700 text-white text-sm font-semibold shadow-xs transition-all cursor-pointer"
+            className="px-5 py-2 rounded-lg bg-orange-600 hover:bg-orange-700 text-white text-sm font-semibold shadow-xs transition-colors cursor-pointer"
           >
             <span className="text-white">Apply Pricing to Quotation</span>
           </button>

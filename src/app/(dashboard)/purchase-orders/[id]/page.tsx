@@ -86,7 +86,7 @@ export default async function PurchaseOrderViewPage(props: { params: Promise<{ i
         <div className="flex items-center gap-2 flex-wrap">
           <Link
             href={`/purchase-orders/${po.id}/edit`}
-            className="flex items-center gap-1.5 px-3.5 py-2 bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 rounded-lg font-medium text-sm shadow-2xs transition-all"
+            className="flex items-center gap-1.5 px-3.5 py-2 bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 rounded-lg font-medium text-sm shadow-2xs transition-colors"
           >
             <FileEdit className="w-4 h-4 text-slate-500" />
             <span>Edit PO</span>

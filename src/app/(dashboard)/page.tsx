@@ -373,73 +373,73 @@ export default async function DashboardPage(props: {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
           <Link
             href="/products"
-            className="group relative p-4 rounded-xl bg-slate-50/70 hover:bg-orange-50/50 border border-slate-200/80 hover:border-orange-200 transition-all"
+            className="group relative p-4 rounded-xl bg-slate-50/70 hover:bg-orange-50/50 border border-slate-200/80 hover:border-orange-200 transition-colors btn-press min-w-0"
           >
             <div className="flex items-center justify-between mb-2">
-              <span className="inline-flex items-center justify-center w-6 h-6 rounded-md bg-slate-900 text-white text-xs font-bold">
+              <span className="inline-flex items-center justify-center w-6 h-6 rounded-md bg-slate-900 text-white text-xs font-bold tabular-nums">
                 A
               </span>
-              <Package className="w-4 h-4 text-slate-400 group-hover:text-orange-600 transition-colors" />
+              <Package className="w-4 h-4 text-slate-400 group-hover:text-orange-600 transition-colors" aria-hidden="true" />
             </div>
             <h3 className="text-sm font-bold text-slate-900 group-hover:text-orange-700">
               1. Catalog & RFQs
             </h3>
             <p className="text-xs text-slate-500 mt-1 leading-relaxed">
-              Manage <strong className="text-slate-700">{data.totalProducts} products</strong> (Cost & Selling Price history) or send RFQs (<strong className="text-slate-700">{data.openRfqsCount} open</strong>) to vendors.
+              Manage <strong className="text-slate-700 tabular-nums">{data.totalProducts} products</strong> (CP & SP history) or send RFQs (<strong className="text-slate-700 tabular-nums">{data.openRfqsCount} open</strong>) to vendors.
             </p>
           </Link>
 
           <Link
             href="/quotations"
-            className="group relative p-4 rounded-xl bg-slate-50/70 hover:bg-orange-50/50 border border-slate-200/80 hover:border-orange-200 transition-all"
+            className="group relative p-4 rounded-xl bg-slate-50/70 hover:bg-orange-50/50 border border-slate-200/80 hover:border-orange-200 transition-colors btn-press min-w-0"
           >
             <div className="flex items-center justify-between mb-2">
-              <span className="inline-flex items-center justify-center w-6 h-6 rounded-md bg-orange-600 text-white text-xs font-bold">
+              <span className="inline-flex items-center justify-center w-6 h-6 rounded-md bg-orange-600 text-white text-xs font-bold tabular-nums">
                 B
               </span>
-              <FileText className="w-4 h-4 text-slate-400 group-hover:text-orange-600 transition-colors" />
+              <FileText className="w-4 h-4 text-slate-400 group-hover:text-orange-600 transition-colors" aria-hidden="true" />
             </div>
             <h3 className="text-sm font-bold text-slate-900 group-hover:text-orange-700">
               2. Client Quotations
             </h3>
             <p className="text-xs text-slate-500 mt-1 leading-relaxed">
-              Create & email GST quotes to <strong className="text-slate-700">{data.totalClients} clients</strong>. Currently <strong className="text-blue-600">{data.quotationCounts.pending} pending</strong> & <strong className="text-emerald-600">{data.quotationCounts.accepted} accepted</strong>.
+              Create & email GST quotes to <strong className="text-slate-700 tabular-nums">{data.totalClients} clients</strong>. Currently <strong className="text-blue-600 tabular-nums">{data.quotationCounts.pending} pending</strong> & <strong className="text-emerald-600 tabular-nums">{data.quotationCounts.accepted} accepted</strong>.
             </p>
           </Link>
 
           <Link
             href="/purchase-orders"
-            className="group relative p-4 rounded-xl bg-slate-50/70 hover:bg-orange-50/50 border border-slate-200/80 hover:border-orange-200 transition-all"
+            className="group relative p-4 rounded-xl bg-slate-50/70 hover:bg-orange-50/50 border border-slate-200/80 hover:border-orange-200 transition-colors btn-press min-w-0"
           >
             <div className="flex items-center justify-between mb-2">
-              <span className="inline-flex items-center justify-center w-6 h-6 rounded-md bg-blue-600 text-white text-xs font-bold">
+              <span className="inline-flex items-center justify-center w-6 h-6 rounded-md bg-blue-600 text-white text-xs font-bold tabular-nums">
                 C
               </span>
-              <ClipboardList className="w-4 h-4 text-slate-400 group-hover:text-blue-600 transition-colors" />
+              <ClipboardList className="w-4 h-4 text-slate-400 group-hover:text-blue-600 transition-colors" aria-hidden="true" />
             </div>
             <h3 className="text-sm font-bold text-slate-900 group-hover:text-blue-700">
               3. POs & Quality (COC)
             </h3>
             <p className="text-xs text-slate-500 mt-1 leading-relaxed">
-              Convert accepted quotes into supplier POs (<strong className="text-slate-700">{data.poCounts.total} POs</strong>, duplicate-protected) & issue COC certificates.
+              Convert accepted quotes into supplier POs (<strong className="text-slate-700 tabular-nums">{data.poCounts.total} POs</strong>, duplicate-protected) & issue COC certificates.
             </p>
           </Link>
 
           <Link
             href="/accounts"
-            className="group relative p-4 rounded-xl bg-slate-50/70 hover:bg-orange-50/50 border border-slate-200/80 hover:border-orange-200 transition-all"
+            className="group relative p-4 rounded-xl bg-slate-50/70 hover:bg-orange-50/50 border border-slate-200/80 hover:border-orange-200 transition-colors btn-press min-w-0"
           >
             <div className="flex items-center justify-between mb-2">
-              <span className="inline-flex items-center justify-center w-6 h-6 rounded-md bg-emerald-600 text-white text-xs font-bold">
+              <span className="inline-flex items-center justify-center w-6 h-6 rounded-md bg-emerald-600 text-white text-xs font-bold tabular-nums">
                 D
               </span>
-              <Wallet className="w-4 h-4 text-slate-400 group-hover:text-emerald-600 transition-colors" />
+              <Wallet className="w-4 h-4 text-slate-400 group-hover:text-emerald-600 transition-colors" aria-hidden="true" />
             </div>
             <h3 className="text-sm font-bold text-slate-900 group-hover:text-emerald-700">
               4. Accounts & Ledger
             </h3>
             <p className="text-xs text-slate-500 mt-1 leading-relaxed">
-              Track receivables (<strong className="text-emerald-700">{formatRupee(data.unpaidReceivables)}</strong>) & payables (<strong className="text-rose-600">{formatRupee(data.unpaidPayables)}</strong>) in real time.
+              Track receivables (<strong className="text-emerald-700 tabular-nums">{formatRupee(data.unpaidReceivables)}</strong>) & payables (<strong className="text-rose-600 tabular-nums">{formatRupee(data.unpaidPayables)}</strong>) in real time.
             </p>
           </Link>
         </div>
@@ -572,48 +572,48 @@ export default async function DashboardPage(props: {
               All Quotations <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>
-          <div className="grid grid-cols-5 gap-2.5">
+          <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
             <Link
               href="/quotations?status=DRAFT"
-              className="text-center p-3 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200 transition-all"
+              className="text-center p-3 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200 transition-colors btn-press"
             >
-              <p className="text-xl font-bold text-slate-800">{data.quotationCounts.draft}</p>
+              <p className="text-xl font-bold font-mono tabular-nums text-slate-800">{data.quotationCounts.draft}</p>
               <p className="text-[10px] font-bold text-slate-500 uppercase tracking-wider mt-1">
                 Draft
               </p>
             </Link>
             <Link
               href="/quotations?status=PENDING"
-              className="text-center p-3 rounded-xl bg-blue-50/70 hover:bg-blue-100/70 border border-blue-200 transition-all"
+              className="text-center p-3 rounded-xl bg-blue-50/70 hover:bg-blue-100/70 border border-blue-200 transition-colors btn-press"
             >
-              <p className="text-xl font-bold text-blue-700">{data.quotationCounts.pending}</p>
+              <p className="text-xl font-bold font-mono tabular-nums text-blue-700">{data.quotationCounts.pending}</p>
               <p className="text-[10px] font-bold text-blue-600 uppercase tracking-wider mt-1">
                 Pending
               </p>
             </Link>
             <Link
               href="/quotations?status=ACCEPTED"
-              className="text-center p-3 rounded-xl bg-emerald-50/70 hover:bg-emerald-100/70 border border-emerald-200 transition-all"
+              className="text-center p-3 rounded-xl bg-emerald-50/70 hover:bg-emerald-100/70 border border-emerald-200 transition-colors btn-press"
             >
-              <p className="text-xl font-bold text-emerald-700">{data.quotationCounts.accepted}</p>
+              <p className="text-xl font-bold font-mono tabular-nums text-emerald-700">{data.quotationCounts.accepted}</p>
               <p className="text-[10px] font-bold text-emerald-600 uppercase tracking-wider mt-1">
                 Accepted
               </p>
             </Link>
             <Link
               href="/quotations?status=COMPLETED"
-              className="text-center p-3 rounded-xl bg-violet-50/70 hover:bg-violet-100/70 border border-violet-200 transition-all"
+              className="text-center p-3 rounded-xl bg-violet-50/70 hover:bg-violet-100/70 border border-violet-200 transition-colors btn-press"
             >
-              <p className="text-xl font-bold text-violet-700">{data.quotationCounts.completed}</p>
+              <p className="text-xl font-bold font-mono tabular-nums text-violet-700">{data.quotationCounts.completed}</p>
               <p className="text-[10px] font-bold text-violet-600 uppercase tracking-wider mt-1">
                 Completed
               </p>
             </Link>
             <Link
               href="/quotations?status=REJECTED"
-              className="text-center p-3 rounded-xl bg-rose-50/70 hover:bg-rose-100/70 border border-rose-200 transition-all"
+              className="col-span-2 sm:col-span-1 text-center p-3 rounded-xl bg-rose-50/70 hover:bg-rose-100/70 border border-rose-200 transition-colors btn-press"
             >
-              <p className="text-xl font-bold text-rose-700">{data.quotationCounts.rejected}</p>
+              <p className="text-xl font-bold font-mono tabular-nums text-rose-700">{data.quotationCounts.rejected}</p>
               <p className="text-[10px] font-bold text-rose-600 uppercase tracking-wider mt-1">
                 Rejected
               </p>
@@ -638,39 +638,39 @@ export default async function DashboardPage(props: {
               All POs <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>
-          <div className="grid grid-cols-4 gap-3">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
             <Link
               href="/purchase-orders?status=DRAFT"
-              className="text-center p-3 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200 transition-all"
+              className="text-center p-3 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200 transition-colors btn-press"
             >
-              <p className="text-xl font-bold text-slate-800">{data.poCounts.draft}</p>
+              <p className="text-xl font-bold font-mono tabular-nums text-slate-800">{data.poCounts.draft}</p>
               <p className="text-[10px] font-bold text-slate-500 uppercase tracking-wider mt-1">
                 Draft
               </p>
             </Link>
             <Link
               href="/purchase-orders?status=ISSUED"
-              className="text-center p-3 rounded-xl bg-blue-50/70 hover:bg-blue-100/70 border border-blue-200 transition-all"
+              className="text-center p-3 rounded-xl bg-blue-50/70 hover:bg-blue-100/70 border border-blue-200 transition-colors btn-press"
             >
-              <p className="text-xl font-bold text-blue-700">{data.poCounts.issued}</p>
+              <p className="text-xl font-bold font-mono tabular-nums text-blue-700">{data.poCounts.issued}</p>
               <p className="text-[10px] font-bold text-blue-600 uppercase tracking-wider mt-1">
                 Issued
               </p>
             </Link>
             <Link
               href="/purchase-orders?status=ACKNOWLEDGED"
-              className="text-center p-3 rounded-xl bg-emerald-50/70 hover:bg-emerald-100/70 border border-emerald-200 transition-all"
+              className="text-center p-3 rounded-xl bg-emerald-50/70 hover:bg-emerald-100/70 border border-emerald-200 transition-colors btn-press"
             >
-              <p className="text-xl font-bold text-emerald-700">{data.poCounts.acknowledged}</p>
+              <p className="text-xl font-bold font-mono tabular-nums text-emerald-700">{data.poCounts.acknowledged}</p>
               <p className="text-[10px] font-bold text-emerald-600 uppercase tracking-wider mt-1">
                 Confirmed
               </p>
             </Link>
             <Link
               href="/purchase-orders?status=CANCELLED"
-              className="text-center p-3 rounded-xl bg-rose-50/70 hover:bg-rose-100/70 border border-rose-200 transition-all"
+              className="text-center p-3 rounded-xl bg-rose-50/70 hover:bg-rose-100/70 border border-rose-200 transition-colors btn-press"
             >
-              <p className="text-xl font-bold text-rose-700">{data.poCounts.cancelled}</p>
+              <p className="text-xl font-bold font-mono tabular-nums text-rose-700">{data.poCounts.cancelled}</p>
               <p className="text-[10px] font-bold text-rose-600 uppercase tracking-wider mt-1">
                 Cancelled
               </p>
@@ -961,16 +961,16 @@ function MetricCard({
   href?: string
 }) {
   const content = (
-    <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-xs hover:shadow-md hover:border-slate-300 transition-all">
+    <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-xs hover:shadow-md hover:border-slate-300 transition-[box-shadow,border-color,transform] hover-lift btn-press">
       <div className="flex items-center justify-between mb-3">
         <h3 className="text-slate-500 font-semibold text-xs uppercase tracking-wider">{title}</h3>
-        <div className="p-2 bg-slate-50 rounded-lg border border-slate-200/80">{icon}</div>
+        <div className="p-2 bg-slate-50 rounded-lg border border-slate-200/80 shrink-0">{icon}</div>
       </div>
-      <div className="flex items-baseline gap-2.5">
-        <h2 className="text-2xl font-bold font-mono text-slate-900 tracking-tight">{value}</h2>
+      <div className="flex items-baseline gap-2.5 flex-wrap">
+        <h2 className="text-2xl font-bold font-mono tabular-nums text-slate-900 tracking-tight">{value}</h2>
         {trend !== undefined && trend !== "0%" && (
           <span
-            className={`text-xs font-semibold px-2 py-0.5 rounded-full ${
+            className={`text-xs font-semibold font-mono tabular-nums px-2 py-0.5 rounded-full ${
               trendUp
                 ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
                 : "bg-rose-50 text-rose-700 border border-rose-200"
@@ -980,13 +980,13 @@ function MetricCard({
           </span>
         )}
       </div>
-      {subtext && <p className="text-xs text-slate-500 mt-1.5 font-medium">{subtext}</p>}
+      {subtext && <p className="text-xs text-slate-500 mt-1.5 font-medium [overflow-wrap:anywhere]">{subtext}</p>}
     </div>
   )
 
   if (href) {
     return (
-      <Link href={href} className="block outline-none">
+      <Link href={href} className="block rounded-xl">
         {content}
       </Link>
     )

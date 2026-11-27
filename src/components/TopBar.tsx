@@ -1,5 +1,6 @@
 "use client"
-import { useState } from "react"
+
+import { useState, useEffect } from "react"
 import { useRouter, usePathname } from "next/navigation"
 import {
   Search,
@@ -15,9 +16,11 @@ import {
   Award,
   Settings,
   LogOut,
-  ChevronDown
+  ChevronDown,
+  Menu,
 } from "lucide-react"
 import { signOut } from "next-auth/react"
+import { MOBILE_NAV_OPEN_EVENT } from "./Sidebar"
 
 const routeTitles: Record<string, { title: string; subtitle: string }> = {
   "/": { title: "Executive Overview", subtitle: "Real-time commercial & supply chain performance" },
@@ -45,40 +48,65 @@ export function TopBar() {
   const router = useRouter()
   const pathname = usePathname()
 
+  useEffect(() => {
+    if (!isQuickAddOpen && !isUserMenuOpen) return
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setIsQuickAddOpen(false)
+        setIsUserMenuOpen(false)
+      }
+    }
+    window.addEventListener("keydown", handleKeyDown)
+    return () => window.removeEventListener("keydown", handleKeyDown)
+  }, [isQuickAddOpen, isUserMenuOpen])
+
   const handleAction = (path: string) => {
     setIsQuickAddOpen(false)
     setIsUserMenuOpen(false)
     router.push(path)
   }
 
-  const matchedKey = Object.keys(routeTitles)
-    .filter((k) => k !== "/")
-    .find((k) => pathname.startsWith(k)) || "/"
+  const matchedKey =
+    Object.keys(routeTitles)
+      .filter((k) => k !== "/")
+      .find((k) => pathname.startsWith(k)) || "/"
   const currentMeta = routeTitles[matchedKey] || routeTitles["/"]
 
   return (
-    <header className="h-16 border-b border-slate-200 bg-white/95 backdrop-blur-xs flex items-center justify-between px-6 lg:px-8 sticky top-0 z-30">
-      {/* Left: Page Context Breadcrumb */}
-      <div className="flex items-center gap-4 min-w-0">
-        <div className="hidden sm:block truncate">
+    <header className="h-16 pt-safe border-b border-slate-200 bg-white/95 backdrop-blur-xs flex items-center justify-between gap-3 px-4 sm:px-6 lg:px-8 sticky top-0 z-30">
+      {/* Left: Mobile Menu Trigger + Page Context Breadcrumb */}
+      <div className="flex items-center gap-3 min-w-0">
+        <button
+          type="button"
+          onClick={() => window.dispatchEvent(new CustomEvent(MOBILE_NAV_OPEN_EVENT))}
+          aria-label="Open navigation menu"
+          className="md:hidden inline-flex items-center justify-center min-w-[40px] min-h-[40px] rounded-lg border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 transition-colors shrink-0 cursor-pointer btn-press"
+        >
+          <Menu className="w-5 h-5" />
+        </button>
+
+        <div className="min-w-0">
           <div className="text-sm font-semibold text-slate-900 truncate">{currentMeta.title}</div>
-          <div className="text-xs text-slate-500 truncate">{currentMeta.subtitle}</div>
+          <div className="hidden sm:block text-xs text-slate-500 truncate">{currentMeta.subtitle}</div>
         </div>
       </div>
 
       {/* Right: Search + Quick Actions + User Menu */}
-      <div className="flex items-center gap-3">
+      <div className="flex items-center gap-2 sm:gap-3 shrink-0">
         {/* Global Command Search Trigger */}
         <button
           type="button"
           onClick={() => {
             document.dispatchEvent(new KeyboardEvent("keydown", { key: "k", metaKey: true }))
           }}
-          className="flex items-center gap-2.5 text-slate-500 bg-slate-50 hover:bg-slate-100 hover:text-slate-800 transition-colors border border-slate-200 rounded-lg px-3 py-1.5 cursor-pointer select-none text-sm"
+          aria-label="Quick search or jump (Command K)"
+          className="flex items-center justify-center gap-2.5 text-slate-500 bg-slate-50 hover:bg-slate-100 hover:text-slate-800 transition-colors border border-slate-200 rounded-lg min-w-[40px] min-h-[40px] sm:min-h-[38px] px-2.5 sm:px-3 py-1.5 cursor-pointer select-none text-sm btn-press"
         >
-          <Search className="w-4 h-4 text-slate-400" />
-          <span className="hidden md:inline text-xs font-medium text-slate-500">Quick search or jump...</span>
-          <kbd className="bg-white px-1.5 py-0.5 rounded text-[11px] font-mono text-slate-500 border border-slate-200 shadow-2xs">
+          <Search className="w-4 h-4 text-slate-400 shrink-0" />
+          <span className="hidden md:inline text-xs font-medium text-slate-500">
+            Quick search or jump...
+          </span>
+          <kbd className="hidden sm:inline-block bg-white px-1.5 py-0.5 rounded text-[11px] font-mono text-slate-500 border border-slate-200 shadow-2xs">
             ⌘K
           </kbd>
         </button>
@@ -87,42 +115,53 @@ export function TopBar() {
         <div className="relative">
           <button
             type="button"
+            aria-haspopup="menu"
+            aria-expanded={isQuickAddOpen}
             onClick={() => {
               setIsQuickAddOpen(!isQuickAddOpen)
               setIsUserMenuOpen(false)
             }}
-            className="flex items-center gap-1.5 bg-orange-600 hover:bg-orange-700 text-white px-3.5 py-2 rounded-lg text-sm font-semibold shadow-xs transition-all cursor-pointer active:scale-[0.99]"
+            className="flex items-center gap-1.5 bg-orange-600 hover:bg-orange-700 text-white px-3 sm:px-3.5 min-h-[40px] sm:min-h-[38px] rounded-lg text-xs sm:text-sm font-semibold shadow-xs transition-colors cursor-pointer btn-press"
           >
-            <Plus className="w-4 h-4 text-white" />
-            <span className="text-white">Create New</span>
-            <ChevronDown className="w-3.5 h-3.5 text-white/80 ml-0.5" />
+            <Plus className="w-4 h-4 text-white shrink-0" />
+            <span className="hidden sm:inline text-white">Create New</span>
+            <ChevronDown className="w-3.5 h-3.5 text-white/80 shrink-0" />
           </button>
 
           {isQuickAddOpen && (
-            <div className="absolute top-full right-0 mt-2 w-60 bg-white rounded-xl overflow-hidden z-50 animate-in slide-in-from-top-1 fade-in duration-150 shadow-xl border border-slate-200">
+            <div
+              role="menu"
+              aria-label="Quick create menu"
+              style={{ transformOrigin: "top right" }}
+              className="absolute top-full right-0 mt-2 w-60 bg-white rounded-xl overflow-hidden z-50 animate-in fade-in zoom-in-95 duration-150 shadow-xl border border-slate-200"
+            >
               <div className="px-3 py-2 bg-slate-50 border-b border-slate-100 text-[11px] font-bold uppercase tracking-wider text-slate-400">
                 Commercial Documents
               </div>
               <div className="p-1.5 space-y-0.5">
                 <button
+                  role="menuitem"
                   onClick={() => handleAction("/quotations/new")}
                   className="flex items-center gap-3 w-full px-3 py-2 text-sm text-slate-700 hover:bg-orange-50 hover:text-orange-700 rounded-lg transition-colors text-left font-medium cursor-pointer"
                 >
                   <FileText className="w-4 h-4 text-orange-600" /> New Client Quotation
                 </button>
                 <button
+                  role="menuitem"
                   onClick={() => handleAction("/purchase-orders/new")}
                   className="flex items-center gap-3 w-full px-3 py-2 text-sm text-slate-700 hover:bg-orange-50 hover:text-orange-700 rounded-lg transition-colors text-left font-medium cursor-pointer"
                 >
                   <ClipboardList className="w-4 h-4 text-blue-600" /> New Purchase Order
                 </button>
                 <button
+                  role="menuitem"
                   onClick={() => handleAction("/rfq/new")}
                   className="flex items-center gap-3 w-full px-3 py-2 text-sm text-slate-700 hover:bg-orange-50 hover:text-orange-700 rounded-lg transition-colors text-left font-medium cursor-pointer"
                 >
                   <FileSpreadsheet className="w-4 h-4 text-indigo-600" /> New Vendor RFQ
                 </button>
                 <button
+                  role="menuitem"
                   onClick={() => handleAction("/cocs/new")}
                   className="flex items-center gap-3 w-full px-3 py-2 text-sm text-slate-700 hover:bg-orange-50 hover:text-orange-700 rounded-lg transition-colors text-left font-medium cursor-pointer"
                 >
@@ -135,24 +174,28 @@ export function TopBar() {
               </div>
               <div className="p-1.5 space-y-0.5">
                 <button
+                  role="menuitem"
                   onClick={() => handleAction("/products/new")}
                   className="flex items-center gap-3 w-full px-3 py-2 text-sm text-slate-700 hover:bg-slate-100 rounded-lg transition-colors text-left font-medium cursor-pointer"
                 >
                   <PackagePlus className="w-4 h-4 text-slate-500" /> Add Catalog Product
                 </button>
                 <button
+                  role="menuitem"
                   onClick={() => handleAction("/clients?action=new-client")}
                   className="flex items-center gap-3 w-full px-3 py-2 text-sm text-slate-700 hover:bg-slate-100 rounded-lg transition-colors text-left font-medium cursor-pointer"
                 >
                   <Users className="w-4 h-4 text-slate-500" /> Add Client
                 </button>
                 <button
+                  role="menuitem"
                   onClick={() => handleAction("/suppliers?action=new-supplier")}
                   className="flex items-center gap-3 w-full px-3 py-2 text-sm text-slate-700 hover:bg-slate-100 rounded-lg transition-colors text-left font-medium cursor-pointer"
                 >
                   <Truck className="w-4 h-4 text-slate-500" /> Add Supplier
                 </button>
                 <button
+                  role="menuitem"
                   onClick={() => handleAction("/purchases?action=new-purchase")}
                   className="flex items-center gap-3 w-full px-3 py-2 text-sm text-slate-700 hover:bg-slate-100 rounded-lg transition-colors text-left font-medium cursor-pointer"
                 >
@@ -167,24 +210,33 @@ export function TopBar() {
         <div className="relative">
           <button
             type="button"
+            aria-haspopup="menu"
+            aria-expanded={isUserMenuOpen}
+            aria-label="Account and system settings"
             onClick={() => {
               setIsUserMenuOpen(!isUserMenuOpen)
               setIsQuickAddOpen(false)
             }}
-            className="w-9 h-9 rounded-lg bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-600 hover:text-slate-900 hover:bg-slate-200/70 transition-colors cursor-pointer"
+            className="min-w-[40px] min-h-[40px] sm:w-9 sm:h-9 sm:min-h-[36px] rounded-lg bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-600 hover:text-slate-900 hover:bg-slate-200/70 transition-colors cursor-pointer btn-press"
             title="Account & Settings"
           >
             <User className="w-4 h-4" />
           </button>
 
           {isUserMenuOpen && (
-            <div className="absolute top-full right-0 mt-2 w-52 bg-white rounded-xl overflow-hidden z-50 animate-in slide-in-from-top-1 fade-in duration-150 shadow-xl border border-slate-200">
+            <div
+              role="menu"
+              aria-label="Account menu"
+              style={{ transformOrigin: "top right" }}
+              className="absolute top-full right-0 mt-2 w-52 bg-white rounded-xl overflow-hidden z-50 animate-in fade-in zoom-in-95 duration-150 shadow-xl border border-slate-200"
+            >
               <div className="px-3.5 py-2.5 bg-slate-50 border-b border-slate-100">
                 <div className="text-xs font-bold text-slate-800">Radiant Industrial Co.</div>
                 <div className="text-[11px] text-slate-500">Administrator</div>
               </div>
               <div className="p-1.5">
                 <button
+                  role="menuitem"
                   onClick={() => handleAction("/settings")}
                   className="flex items-center gap-2.5 w-full px-3 py-2 text-sm text-slate-700 hover:bg-slate-100 rounded-lg transition-colors text-left font-medium cursor-pointer"
                 >
@@ -192,6 +244,7 @@ export function TopBar() {
                 </button>
                 <div className="h-px bg-slate-100 my-1" />
                 <button
+                  role="menuitem"
                   onClick={() => signOut({ callbackUrl: "/login" })}
                   className="flex items-center gap-2.5 w-full px-3 py-2 text-sm text-rose-600 hover:bg-rose-50 rounded-lg transition-colors text-left font-medium cursor-pointer"
                 >
@@ -211,6 +264,7 @@ export function TopBar() {
             setIsQuickAddOpen(false)
             setIsUserMenuOpen(false)
           }}
+          aria-hidden="true"
         />
       )}
     </header>

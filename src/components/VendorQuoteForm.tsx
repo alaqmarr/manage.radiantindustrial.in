@@ -258,7 +258,7 @@ export function VendorQuoteForm({
   }
 
   const inputClass =
-    "w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500 transition-all"
+    "w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500 transition-[background-color,border-color,box-shadow]"
 
   return (
     <form onSubmit={handleSubmit} className="space-y-6">
@@ -539,7 +539,7 @@ export function VendorQuoteForm({
         <button
           type="submit"
           disabled={isSubmitting}
-          className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-orange-600 hover:bg-orange-700 text-white text-sm font-bold rounded-xl shadow-sm transition-all active:scale-[0.99] disabled:opacity-50 cursor-pointer"
+          className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-orange-600 hover:bg-orange-700 text-white text-sm font-bold rounded-xl shadow-sm btn-press transition-colors disabled:opacity-50 cursor-pointer"
         >
           {isSubmitting ? (
             <>

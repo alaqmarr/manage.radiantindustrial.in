@@ -166,54 +166,55 @@ export function DateRangePicker({ className = "" }: DateRangePickerProps) {
   }
 
   return (
-    <div className={`flex items-center gap-2 flex-wrap ${className}`}>
+    <div className={`flex items-center gap-1.5 flex-wrap ${className}`} role="group" aria-label="Date range filter">
       {PRESET_ITEMS.map((preset) => {
         const isActive = activePreset === preset.label
         return (
           <button
             key={preset.label}
             type="button"
+            aria-pressed={isActive}
             onClick={() => handlePresetClick(preset.label)}
-            className={`px-3 py-1.5 text-xs font-medium rounded-full border transition-colors ${
+            className={`px-3 py-1.5 text-xs font-semibold rounded-lg border transition-colors cursor-pointer btn-press ${
               isActive
-                ? "bg-white/10 border-white/20 text-white"
-                : "border-premium-border text-zinc-400 hover:text-zinc-200 hover:border-zinc-700"
+                ? "bg-orange-600 border-orange-600 text-white shadow-2xs"
+                : "bg-white border-slate-200 text-slate-700 hover:bg-slate-50 hover:text-slate-900 hover:border-slate-300"
             }`}
           >
-            {preset.label}
+            <span className={isActive ? "text-white" : ""}>{preset.label}</span>
           </button>
         )
       })}
 
-      <form onSubmit={handleApplyCustom} className="flex items-center gap-2">
-        <div className="flex items-center gap-1.5 bg-premium-surface/50 border border-premium-border rounded-full px-3 py-1 text-xs text-zinc-300">
-          <CalendarDays className="w-3.5 h-3.5 text-zinc-500 shrink-0" />
+      <form onSubmit={handleApplyCustom} className="flex items-center gap-1.5 flex-wrap">
+        <div className="flex items-center gap-1.5 bg-white border border-slate-200 rounded-lg px-2.5 py-1 text-xs text-slate-700 shadow-2xs">
+          <CalendarDays className="w-3.5 h-3.5 text-slate-400 shrink-0" aria-hidden="true" />
           <input
             type="date"
             value={customFrom}
             onChange={(e) => setCustomFrom(e.target.value)}
-            className="bg-transparent text-xs text-zinc-300 focus:outline-none [color-scheme:dark]"
+            className="bg-transparent text-xs text-slate-800 font-mono focus:outline-none"
             aria-label="From Date"
           />
-          <span className="text-zinc-500">-</span>
+          <span className="text-slate-400">-</span>
           <input
             type="date"
             value={customTo}
             onChange={(e) => setCustomTo(e.target.value)}
-            className="bg-transparent text-xs text-zinc-300 focus:outline-none [color-scheme:dark]"
+            className="bg-transparent text-xs text-slate-800 font-mono focus:outline-none"
             aria-label="To Date"
           />
         </div>
         <button
           type="submit"
           disabled={!customFrom || !customTo}
-          className={`px-3 py-1.5 text-xs font-medium rounded-full border transition-colors ${
+          className={`px-3 py-1.5 text-xs font-semibold rounded-lg border transition-colors cursor-pointer btn-press ${
             activePreset === "Custom"
-              ? "bg-white/10 border-white/20 text-white"
-              : "border-premium-border text-zinc-400 hover:text-zinc-200 hover:border-zinc-700"
+              ? "bg-orange-600 border-orange-600 text-white shadow-2xs"
+              : "bg-white border-slate-200 text-slate-700 hover:bg-slate-50 hover:text-slate-900 hover:border-slate-300"
           } disabled:opacity-40 disabled:cursor-not-allowed`}
         >
-          Apply
+          <span className={activePreset === "Custom" ? "text-white" : ""}>Apply</span>
         </button>
       </form>
     </div>

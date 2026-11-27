@@ -35,10 +35,14 @@ export function CommandPalette() {
     const down = (e: KeyboardEvent) => {
       if (e.key === "k" && (e.metaKey || e.ctrlKey)) {
         e.preventDefault()
-        setOpen((prev) => !prev)
+        setOpen((prev) => {
+          if (prev) setQuery("")
+          return !prev
+        })
       }
       if (e.key === "Escape") {
         setOpen(false)
+        setQuery("")
       }
     }
     document.addEventListener("keydown", down)
@@ -46,15 +50,11 @@ export function CommandPalette() {
   }, [])
 
   useEffect(() => {
-    if (!open) {
-      setQuery("")
-      return
-    }
+    if (!open) return
 
     let active = true
-    setLoading(true)
-
     const timer = setTimeout(async () => {
+      setLoading(true)
       try {
         const data = await globalSearchAction(query)
         if (active) {
@@ -67,7 +67,7 @@ export function CommandPalette() {
           setLoading(false)
         }
       }
-    }, 200)
+    }, 180)
 
     return () => {
       active = false
@@ -75,8 +75,13 @@ export function CommandPalette() {
     }
   }, [open, query])
 
-  const runCommand = (command: () => void) => {
+  const closePalette = () => {
     setOpen(false)
+    setQuery("")
+  }
+
+  const runCommand = (command: () => void) => {
+    closePalette()
     command()
   }
 
@@ -102,12 +107,15 @@ export function CommandPalette() {
 
   return (
     <div
-      className="fixed inset-0 z-[100] flex items-start justify-center pt-[10vh] px-4 bg-slate-900/40 backdrop-blur-xs transition-all"
-      onClick={() => setOpen(false)}
+      role="dialog"
+      aria-modal="true"
+      aria-label="Global Command Menu"
+      className="fixed inset-0 z-[100] flex items-start justify-center pt-[8dvh] sm:pt-[10dvh] px-3 sm:px-4 bg-slate-900/45"
+      onClick={closePalette}
     >
       <Command
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-2xl bg-white border border-slate-200 rounded-xl shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-150"
+        className="w-full max-w-2xl bg-white border border-slate-200 rounded-xl shadow-2xl overflow-hidden"
         label="Global Command Menu"
       >
         <div className="flex items-center border-b border-slate-200 px-4 bg-slate-50/70">
@@ -120,24 +128,30 @@ export function CommandPalette() {
             autoFocus
             value={query}
             onValueChange={setQuery}
-            className="flex-1 bg-transparent border-none focus:ring-0 text-slate-900 placeholder:text-slate-400 px-3 py-3.5 outline-none text-sm font-medium"
+            className="flex-1 bg-transparent border-none focus:ring-0 text-slate-900 placeholder:text-slate-400 px-3 py-3.5 outline-none text-sm font-medium min-w-0"
             placeholder="Search quotations, POs, material codes, clients, suppliers, or jump to page..."
           />
           {query && (
             <button
               type="button"
               onClick={() => setQuery("")}
-              className="text-[11px] font-medium text-slate-400 hover:text-slate-600 mr-2 px-1.5 py-0.5 rounded hover:bg-slate-200/60 transition-colors cursor-pointer"
+              aria-label="Clear search query"
+              className="text-[11px] font-medium text-slate-500 hover:text-slate-800 mr-2 px-2 py-1 rounded hover:bg-slate-200/60 transition-colors cursor-pointer"
             >
               Clear
             </button>
           )}
-          <kbd className="text-[11px] font-mono text-slate-500 bg-white border border-slate-200 px-2 py-0.5 rounded shadow-2xs">
+          <button
+            type="button"
+            onClick={closePalette}
+            aria-label="Close command palette"
+            className="text-[11px] font-mono text-slate-500 bg-white hover:bg-slate-100 border border-slate-200 px-2 py-0.5 rounded shadow-2xs cursor-pointer"
+          >
             ESC
-          </kbd>
+          </button>
         </div>
 
-        <Command.List className="max-h-[68vh] overflow-y-auto p-2 custom-scrollbar">
+        <Command.List className="max-h-[68dvh] overflow-y-auto p-2 custom-scrollbar scroll-contain">
           <Command.Empty className="p-8 text-center text-slate-500 text-sm">
             No matching records or commands found for{" "}
             <span className="font-semibold text-slate-800">&ldquo;{query}&rdquo;</span>.

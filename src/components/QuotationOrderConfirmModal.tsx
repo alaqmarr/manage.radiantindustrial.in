@@ -211,6 +211,9 @@ export function QuotationOrderConfirmModal({
       onClick={onClose}
     >
       <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="confirm-order-modal-title"
         className="bg-white border border-slate-200 rounded-2xl shadow-2xl w-full max-w-4xl max-h-[90vh] flex flex-col overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
@@ -221,7 +224,7 @@ export function QuotationOrderConfirmModal({
               <span className="px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 text-[11px] font-black uppercase tracking-wider">
                 Smart Order Confirmation
               </span>
-              <h3 className="text-base font-bold text-slate-900">
+              <h3 id="confirm-order-modal-title" className="text-base font-bold text-slate-900">
                 Confirm Client Order — #{formatShortId(quotationId)}
                 {prNo ? ` (PR: ${prNo})` : ""}
               </h3>
@@ -232,6 +235,7 @@ export function QuotationOrderConfirmModal({
           </div>
           <button
             type="button"
+            aria-label="Close modal"
             onClick={onClose}
             className="p-1.5 text-slate-400 hover:text-slate-700 hover:bg-slate-200/60 rounded-lg transition-colors"
           >
@@ -312,7 +316,7 @@ export function QuotationOrderConfirmModal({
                         <button
                           type="button"
                           onClick={() => toggleRow(item.id)}
-                          className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-bold border transition-all cursor-pointer ${
+                          className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-bold border transition-colors cursor-pointer ${
                             isConfirmed
                               ? "bg-emerald-50 text-emerald-700 border-emerald-300 shadow-2xs"
                               : "bg-slate-100 text-slate-500 border-slate-200 hover:bg-slate-200"
@@ -458,7 +462,7 @@ export function QuotationOrderConfirmModal({
               type="button"
               onClick={handleSubmit}
               disabled={isSubmitting || confirmedRows.length === 0}
-              className="flex items-center gap-1.5 px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 text-white rounded-xl text-xs font-bold shadow-sm transition-all cursor-pointer"
+              className="flex items-center gap-1.5 px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 text-white rounded-xl text-xs font-bold shadow-sm transition-colors cursor-pointer"
             >
               {isSubmitting ? (
                 <Loader2 className="w-4 h-4 animate-spin text-white" />

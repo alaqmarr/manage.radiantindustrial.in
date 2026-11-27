@@ -1,8 +1,9 @@
 "use client"
+
 import { useState } from "react"
 import { setupAction } from "@/app/actions/setup"
-import { motion } from "framer-motion"
 import { useRouter } from "next/navigation"
+import { User, Mail, Lock, ArrowRight } from "lucide-react"
 
 export function SetupForm() {
   const [error, setError] = useState("")
@@ -12,9 +13,9 @@ export function SetupForm() {
   async function handleSubmit(formData: FormData) {
     setLoading(true)
     setError("")
-    
+
     const res = await setupAction(formData)
-    
+
     if (res?.error) {
       setError(res.error)
       setLoading(false)
@@ -24,54 +25,75 @@ export function SetupForm() {
   }
 
   return (
-    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
+    <div>
       {error && (
-        <div className="bg-red-500/10 border border-red-500/50 text-red-500 text-sm p-3 rounded-md mb-6">
+        <div role="alert" className="bg-rose-50 border border-rose-200 text-rose-700 text-sm px-4 py-3 rounded-lg mb-5 font-medium">
           {error}
         </div>
       )}
 
       <form action={handleSubmit} className="space-y-4">
         <div>
-          <label className="block text-sm font-medium text-zinc-300 mb-1">Name</label>
-          <input 
-            name="name" 
-            type="text" 
-            required
-            className="w-full bg-zinc-950 border border-zinc-800 text-white rounded-md px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-brand-orange/50 focus:border-brand-orange transition-all"
-            placeholder="Admin Name"
-          />
+          <label htmlFor="setup-name" className="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
+            Full Name
+          </label>
+          <div className="relative">
+            <User className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" aria-hidden="true" />
+            <input
+              id="setup-name"
+              name="name"
+              type="text"
+              required
+              autoComplete="name"
+              className="w-full bg-white border border-slate-300 text-slate-900 rounded-lg pl-10 pr-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-600 transition-colors"
+              placeholder="Administrator Name"
+            />
+          </div>
         </div>
         <div>
-          <label className="block text-sm font-medium text-zinc-300 mb-1">Email</label>
-          <input 
-            name="email" 
-            type="email" 
-            required
-            className="w-full bg-zinc-950 border border-zinc-800 text-white rounded-md px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-brand-orange/50 focus:border-brand-orange transition-all"
-            placeholder="admin@example.com"
-          />
+          <label htmlFor="setup-email" className="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
+            Email Address
+          </label>
+          <div className="relative">
+            <Mail className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" aria-hidden="true" />
+            <input
+              id="setup-email"
+              name="email"
+              type="email"
+              required
+              autoComplete="email"
+              className="w-full bg-white border border-slate-300 text-slate-900 rounded-lg pl-10 pr-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-600 transition-colors"
+              placeholder="admin@radiantindustrial.com"
+            />
+          </div>
         </div>
         <div>
-          <label className="block text-sm font-medium text-zinc-300 mb-1">Password</label>
-          <input 
-            name="password" 
-            type="password" 
-            required
-            minLength={6}
-            className="w-full bg-zinc-950 border border-zinc-800 text-white rounded-md px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-brand-orange/50 focus:border-brand-orange transition-all"
-            placeholder="••••••••"
-          />
+          <label htmlFor="setup-password" className="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
+            Password (min. 6 characters)
+          </label>
+          <div className="relative">
+            <Lock className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" aria-hidden="true" />
+            <input
+              id="setup-password"
+              name="password"
+              type="password"
+              required
+              minLength={6}
+              autoComplete="new-password"
+              className="w-full bg-white border border-slate-300 text-slate-900 rounded-lg pl-10 pr-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-600 transition-colors"
+              placeholder="••••••••"
+            />
+          </div>
         </div>
-        <button 
+        <button
           type="submit"
           disabled={loading}
-          className="w-full bg-brand-orange hover:bg-[#d87625] text-white font-medium py-2.5 rounded-md transition-colors mt-2 shadow-[0_0_15px_rgba(244,140,54,0.2)] disabled:opacity-50"
+          className="w-full bg-orange-600 hover:bg-orange-700 disabled:opacity-60 text-white font-semibold py-2.5 rounded-lg transition-colors mt-2 shadow-xs flex items-center justify-center gap-2 cursor-pointer btn-press"
         >
-          {loading ? "Creating..." : "Create Admin Account"}
+          <span className="text-white">{loading ? "Creating..." : "Create Admin Account"}</span>
+          <ArrowRight className="w-4 h-4 text-white" aria-hidden="true" />
         </button>
       </form>
-    </motion.div>
+    </div>
   )
 }
-

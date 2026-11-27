@@ -521,7 +521,7 @@ export function RfqForm({
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           <label
-            className={`flex items-start gap-3.5 cursor-pointer p-4 rounded-xl border transition-all ${
+            className={`flex items-start gap-3.5 cursor-pointer p-4 rounded-xl border transition-[background-color,border-color,box-shadow] ${
               isPublic
                 ? "border-violet-300 bg-violet-50/60 ring-2 ring-violet-500/10"
                 : "border-slate-200 bg-slate-50/60 hover:bg-slate-50"
@@ -822,7 +822,7 @@ export function RfqForm({
             <button
               onClick={() => handleSubmit("ISSUED")}
               disabled={isSubmitting}
-              className="flex-1 sm:flex-none flex items-center justify-center gap-2 px-7 py-2.5 bg-orange-600 hover:bg-orange-700 shadow-sm text-white font-semibold text-sm rounded-xl transition-all active:scale-95 disabled:opacity-50"
+              className="flex-1 sm:flex-none flex items-center justify-center gap-2 px-7 py-2.5 bg-orange-600 hover:bg-orange-700 shadow-sm text-white font-semibold text-sm rounded-xl btn-press transition-colors disabled:opacity-50"
             >
               {isSubmitting ? (
                 <Loader2 className="w-4 h-4 animate-spin text-white" />

@@ -105,7 +105,7 @@ export function PriceHistoryChart({
         <button
           type="button"
           onClick={() => setTab("catalog")}
-          className={`flex-1 py-1.5 px-3 rounded-md text-xs font-semibold transition-all cursor-pointer ${
+          className={`flex-1 py-1.5 px-3 rounded-md text-xs font-semibold transition-colors cursor-pointer ${
             tab === "catalog"
               ? "bg-white text-slate-900 shadow-2xs"
               : "text-slate-600 hover:text-slate-900"
@@ -116,7 +116,7 @@ export function PriceHistoryChart({
         <button
           type="button"
           onClick={() => setTab("quoted")}
-          className={`flex-1 py-1.5 px-3 rounded-md text-xs font-semibold transition-all cursor-pointer ${
+          className={`flex-1 py-1.5 px-3 rounded-md text-xs font-semibold transition-colors cursor-pointer ${
             tab === "quoted"
               ? "bg-white text-slate-900 shadow-2xs"
               : "text-slate-600 hover:text-slate-900"

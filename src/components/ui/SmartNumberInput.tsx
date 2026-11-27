@@ -372,7 +372,7 @@ export const SmartNumberInput = forwardRef<HTMLInputElement, SmartNumberInputPro
           onFocus={handleFocusInternal}
           title="Smart Calculator Input: Type numbers or math like 10+10, 250*1.18, 500+15% and press Enter or ="
           className={`${className} ${
-            justCalculated ? "ring-2 ring-emerald-500/40 border-emerald-500 transition-all" : ""
+            justCalculated ? "ring-2 ring-emerald-500/40 border-emerald-500 transition-colors" : ""
           }`}
         />
 
@@ -385,7 +385,7 @@ export const SmartNumberInput = forwardRef<HTMLInputElement, SmartNumberInputPro
               e.preventDefault()
               commitCalculation(text)
             }}
-            className={`absolute -top-6 right-0 z-30 inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-mono font-bold shadow-sm border transition-all cursor-pointer ${
+            className={`absolute -top-6 right-0 z-30 inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-mono font-bold shadow-sm border transition-colors cursor-pointer ${
               evaluatedPreview !== null
                 ? "bg-slate-900 text-white border-slate-800 hover:bg-orange-600"
                 : "bg-amber-50 text-amber-700 border-amber-200"

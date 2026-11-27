@@ -272,7 +272,7 @@ export default async function QuotationViewPage({ params }: { params: Promise<{ 
                 <Link
                   key={po.id}
                   href={`/purchase-orders/${po.id}`}
-                  className="flex items-center justify-between p-3 rounded-lg border border-slate-200 hover:border-orange-300 hover:bg-orange-50/40 transition-all group"
+                  className="flex items-center justify-between p-3 rounded-lg border border-slate-200 hover:border-orange-300 hover:bg-orange-50/40 transition-colors group"
                 >
                   <div>
                     <div className="text-xs font-bold text-slate-900 flex items-center gap-1.5 group-hover:text-orange-700">
@@ -314,7 +314,7 @@ export default async function QuotationViewPage({ params }: { params: Promise<{ 
                 <Link
                   key={pur.id}
                   href={`/purchases?action=edit-purchase&id=${pur.id}`}
-                  className="flex items-center justify-between p-3 rounded-lg border border-indigo-200/80 bg-indigo-50/20 hover:border-indigo-300 hover:bg-indigo-50/60 transition-all group"
+                  className="flex items-center justify-between p-3 rounded-lg border border-indigo-200/80 bg-indigo-50/20 hover:border-indigo-300 hover:bg-indigo-50/60 transition-colors group"
                 >
                   <div>
                     <div className="text-xs font-bold text-slate-900 flex items-center gap-1.5 group-hover:text-indigo-700">
@@ -387,7 +387,7 @@ export default async function QuotationViewPage({ params }: { params: Promise<{ 
                   <Link
                     key={c.id}
                     href={`/cocs/${c.id}`}
-                    className="flex items-center justify-between p-2.5 rounded-lg border border-slate-200 hover:border-teal-300 hover:bg-teal-50/40 transition-all group"
+                    className="flex items-center justify-between p-2.5 rounded-lg border border-slate-200 hover:border-teal-300 hover:bg-teal-50/40 transition-colors group"
                   >
                     <div>
                       <div className="text-xs font-mono font-bold text-slate-900 group-hover:text-teal-700 flex items-center gap-1">

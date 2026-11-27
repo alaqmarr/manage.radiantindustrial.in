@@ -1,5 +1,5 @@
 "use client"
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import { createQuickProduct } from "@/app/actions/product"
 import { Loader2, X, PackagePlus } from "lucide-react"
 import { SmartNumberInput } from "./ui/SmartNumberInput"
@@ -21,6 +21,15 @@ export function ProductModal({
   const [newProdCp, setNewProdCp] = useState("")
   const [newProdSp, setNewProdSp] = useState("")
   const [isCreatingProduct, setIsCreatingProduct] = useState(false)
+
+  useEffect(() => {
+    if (!forceOpen) return
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape" && !isCreatingProduct) onForceClose()
+    }
+    window.addEventListener("keydown", handleKeyDown)
+    return () => window.removeEventListener("keydown", handleKeyDown)
+  }, [forceOpen, isCreatingProduct, onForceClose])
 
   if (!forceOpen) return null
 
@@ -72,15 +81,27 @@ export function ProductModal({
   }
 
   return (
-    <div className="fixed inset-0 z-[70] flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
-      <div className="bg-white w-full max-w-md rounded-2xl border border-slate-200 shadow-2xl overflow-hidden">
+    <div
+      className="fixed inset-0 z-[70] flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4"
+      onClick={() => !isCreatingProduct && onForceClose()}
+    >
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="quick-product-title"
+        className="bg-white w-full max-w-md rounded-2xl border border-slate-200 shadow-2xl overflow-hidden"
+        onClick={(e) => e.stopPropagation()}
+      >
         <div className="flex items-center justify-between px-6 py-4 bg-slate-50 border-b border-slate-200">
           <div className="flex items-center gap-2">
             <PackagePlus className="w-4 h-4 text-orange-600" />
-            <h3 className="text-base font-bold text-slate-900">Quick Add Catalog Product</h3>
+            <h3 id="quick-product-title" className="text-base font-bold text-slate-900">
+              Quick Add Catalog Product
+            </h3>
           </div>
           <button
             type="button"
+            aria-label="Close modal"
             onClick={onForceClose}
             className="text-slate-400 hover:text-slate-700 transition-colors p-1 rounded-lg"
           >

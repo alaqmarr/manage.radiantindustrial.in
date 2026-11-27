@@ -11,6 +11,7 @@ export function SelectAllCheckbox({ allIds }: { allIds: string[] }) {
       <input
         type="checkbox"
         disabled
+        aria-label="Select all rows"
         className="w-4 h-4 rounded border-slate-300 bg-slate-100 opacity-50"
       />
     )
@@ -22,6 +23,7 @@ export function SelectAllCheckbox({ allIds }: { allIds: string[] }) {
   return (
     <input
       type="checkbox"
+      aria-label={allSelected ? "Deselect all rows" : "Select all rows"}
       className="w-4 h-4 rounded border-slate-300 bg-white text-orange-600 focus:ring-orange-500 cursor-pointer accent-orange-600"
       checked={allSelected}
       ref={(input) => {

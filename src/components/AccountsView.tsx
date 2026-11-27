@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useMemo } from "react"
+import { useState, useMemo, useEffect } from "react"
 import Link from "next/link"
 import { formatRupee, formatShortId } from "@/lib/utils"
 import {
@@ -30,6 +30,7 @@ import {
 } from "@/app/actions/payment"
 import { useRouter } from "next/navigation"
 import { TransactionModal } from "./TransactionModal"
+import { ConfirmDeleteModal } from "./ConfirmDeleteModal"
 import { SmartNumberInput } from "./ui/SmartNumberInput"
 import { sileo } from "sileo"
 
@@ -64,6 +65,7 @@ export function AccountsView({
     type: "IN" | "OUT"
   } | null>(null)
   const [resolvingQId, setResolvingQId] = useState("")
+  const [deleteTargetId, setDeleteTargetId] = useState<string | null>(null)
 
   // Payables & Unprocured Tracker state
   const [payablesFilter, setPayablesFilter] = useState<"ALL" | "PO" | "PURCHASE">("ALL")
@@ -526,6 +528,19 @@ export function AccountsView({
     return { label: "MANUAL", color: "bg-slate-100 text-slate-600 border-slate-200" }
   }
 
+  useEffect(() => {
+    if (!assignModal && !resolveModal && !breakdownModal) return
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        if (assignModal) setAssignModal(null)
+        else if (resolveModal) setResolveModal(null)
+        else if (breakdownModal) setBreakdownModal(null)
+      }
+    }
+    window.addEventListener("keydown", handleKeyDown)
+    return () => window.removeEventListener("keydown", handleKeyDown)
+  }, [assignModal, resolveModal, breakdownModal])
+
   const handleStatusChange = async (id: string, status: string) => {
     setIsUpdating(true)
     try {
@@ -539,21 +554,20 @@ export function AccountsView({
     }
   }
 
-  const handleDelete = async (id: string) => {
-    if (
-      !confirm(
-        "Are you sure you want to delete this transaction? This will impact your balances immediately."
-      )
-    )
-      return
+  const handleDelete = (id: string) => {
+    setDeleteTargetId(id)
+  }
 
+  const confirmDeleteTransaction = async () => {
+    if (!deleteTargetId) return
     setIsUpdating(true)
     try {
-      await deletePayment(id)
+      await deletePayment(deleteTargetId)
       sileo.success({
         title: "Transaction Deleted",
         description: "Ledger entry removed and balances updated.",
       })
+      setDeleteTargetId(null)
       router.refresh()
     } catch (e) {
       sileo.error({ title: "Delete Error", description: "Failed to delete transaction." })
@@ -1060,10 +1074,12 @@ export function AccountsView({
                                 </button>
                               )}
                               <button
+                                type="button"
                                 disabled={isUpdating}
                                 onClick={() => handleDelete(entry.id)}
                                 className="p-1.5 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors disabled:opacity-50"
                                 title="Delete Transaction"
+                                aria-label="Delete transaction"
                               >
                                 <Trash2 className="w-4 h-4" />
                               </button>
@@ -1907,11 +1923,20 @@ export function AccountsView({
       )}
 
       {assignModal && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs">
-          <div className="bg-white border border-slate-200 rounded-2xl shadow-2xl w-full max-w-xl overflow-hidden flex flex-col max-h-[92vh]">
+        <div
+          className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs"
+          onClick={() => !isUpdating && setAssignModal(null)}
+        >
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="assign-modal-title"
+            className="bg-white border border-slate-200 rounded-2xl shadow-2xl w-full max-w-xl overflow-hidden flex flex-col max-h-[92vh]"
+            onClick={(e) => e.stopPropagation()}
+          >
             <div className="flex items-center justify-between p-5 border-b border-slate-100 bg-slate-50">
               <div>
-                <h2 className="text-base font-bold text-slate-900">
+                <h2 id="assign-modal-title" className="text-base font-bold text-slate-900">
                   Assign Vendor & Resolve Unprocured Item
                 </h2>
                 <p className="text-xs text-slate-500 mt-0.5">
@@ -1919,8 +1944,10 @@ export function AccountsView({
                 </p>
               </div>
               <button
+                type="button"
+                aria-label="Close modal"
                 onClick={() => setAssignModal(null)}
-                className="text-slate-400 hover:text-slate-700 p-1"
+                className="text-slate-400 hover:text-slate-700 p-1 rounded-lg transition-colors"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -2123,7 +2150,7 @@ export function AccountsView({
                   <button
                     type="button"
                     onClick={() => setAssignMode("DIRECT_PURCHASE")}
-                    className={`p-3 rounded-xl border text-left transition-all ${
+                    className={`p-3 rounded-xl border text-left transition-[background-color,border-color,box-shadow] ${
                       assignMode === "DIRECT_PURCHASE"
                         ? "bg-orange-50 border-orange-500 ring-2 ring-orange-500/20"
                         : "bg-white border-slate-200 hover:bg-slate-50"
@@ -2138,7 +2165,7 @@ export function AccountsView({
                   <button
                     type="button"
                     onClick={() => setAssignMode("PO")}
-                    className={`p-3 rounded-xl border text-left transition-all ${
+                    className={`p-3 rounded-xl border text-left transition-[background-color,border-color,box-shadow] ${
                       assignMode === "PO"
                         ? "bg-orange-50 border-orange-500 ring-2 ring-orange-500/20"
                         : "bg-white border-slate-200 hover:bg-slate-50"
@@ -2153,7 +2180,7 @@ export function AccountsView({
                   <button
                     type="button"
                     onClick={() => setAssignMode("TAG_ONLY")}
-                    className={`p-3 rounded-xl border text-left transition-all ${
+                    className={`p-3 rounded-xl border text-left transition-[background-color,border-color,box-shadow] ${
                       assignMode === "TAG_ONLY"
                         ? "bg-orange-50 border-orange-500 ring-2 ring-orange-500/20"
                         : "bg-white border-slate-200 hover:bg-slate-50"
@@ -2357,13 +2384,26 @@ export function AccountsView({
       )}
 
       {resolveModal && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs">
-          <div className="bg-white border border-slate-200 rounded-2xl shadow-2xl w-full max-w-md overflow-hidden flex flex-col">
+        <div
+          className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs"
+          onClick={() => !isUpdating && setResolveModal(null)}
+        >
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="resolve-modal-title"
+            className="bg-white border border-slate-200 rounded-2xl shadow-2xl w-full max-w-md overflow-hidden flex flex-col"
+            onClick={(e) => e.stopPropagation()}
+          >
             <div className="flex items-center justify-between p-5 border-b border-slate-100 bg-slate-50">
-              <h2 className="text-base font-bold text-slate-900">Resolve Untagged Payment</h2>
+              <h2 id="resolve-modal-title" className="text-base font-bold text-slate-900">
+                Resolve Untagged Payment
+              </h2>
               <button
+                type="button"
+                aria-label="Close modal"
                 onClick={() => setResolveModal(null)}
-                className="text-slate-400 hover:text-slate-700"
+                className="text-slate-400 hover:text-slate-700 p-1 rounded-lg transition-colors"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -2490,11 +2530,22 @@ export function AccountsView({
       )}
 
       {breakdownModal && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
-          <div className="bg-white w-full max-w-3xl rounded-2xl border border-slate-200 shadow-2xl overflow-hidden flex flex-col max-h-[85vh]">
+        <div
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4"
+          onClick={() => setBreakdownModal(null)}
+        >
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="breakdown-modal-title"
+            className="bg-white w-full max-w-3xl rounded-2xl border border-slate-200 shadow-2xl overflow-hidden flex flex-col max-h-[85vh]"
+            onClick={(e) => e.stopPropagation()}
+          >
             <div className="flex items-center justify-between p-5 border-b border-slate-100 bg-slate-50">
               <div>
-                <h3 className="text-base font-bold text-slate-900">{breakdownModal.title}</h3>
+                <h3 id="breakdown-modal-title" className="text-base font-bold text-slate-900">
+                  {breakdownModal.title}
+                </h3>
                 <p className="text-xs text-slate-500 mt-0.5">
                   {breakdownModal.type === "RECEIVABLES" &&
                     "Unpaid amounts on Accepted or Completed Quotations."}
@@ -2505,8 +2556,10 @@ export function AccountsView({
                 </p>
               </div>
               <button
+                type="button"
+                aria-label="Close modal"
                 onClick={() => setBreakdownModal(null)}
-                className="text-slate-400 hover:text-slate-700 p-1.5 rounded-lg"
+                className="text-slate-400 hover:text-slate-700 p-1.5 rounded-lg transition-colors"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -2633,6 +2686,14 @@ export function AccountsView({
           </div>
         </div>
       )}
+      <ConfirmDeleteModal
+        isOpen={Boolean(deleteTargetId)}
+        onClose={() => !isUpdating && setDeleteTargetId(null)}
+        onConfirm={confirmDeleteTransaction}
+        title="Delete Ledger Transaction?"
+        description="Are you sure you want to delete this transaction? This will impact your balances immediately."
+        isDeleting={isUpdating}
+      />
     </div>
   )
 }

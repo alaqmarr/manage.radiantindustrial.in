@@ -42,6 +42,15 @@ export function GoodsReceiptModal({
   useEffect(() => setMounted(true), [])
 
   useEffect(() => {
+    if (!isOpen) return
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape" && !isSubmitting) onClose()
+    }
+    window.addEventListener("keydown", handleKeyDown)
+    return () => window.removeEventListener("keydown", handleKeyDown)
+  }, [isOpen, isSubmitting, onClose])
+
+  useEffect(() => {
     if (isOpen) {
       if (editReceipt) {
         setGrnNumber(editReceipt.grnNumber || "")

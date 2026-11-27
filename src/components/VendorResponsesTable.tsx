@@ -220,7 +220,7 @@ export function VendorResponsesTable({ rfq }: { rfq: any }) {
             return (
               <div
                 key={response.id}
-                className={`bg-white border rounded-xl overflow-hidden shadow-2xs transition-all ${
+                className={`bg-white border rounded-xl overflow-hidden shadow-2xs transition-[border-color,box-shadow] ${
                   isBestOverall ? "border-emerald-300 ring-1 ring-emerald-500/20" : "border-slate-200"
                 }`}
               >

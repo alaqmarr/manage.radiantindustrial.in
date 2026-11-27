@@ -143,6 +143,7 @@ export function PaymentModal({
           </div>
           <button
             type="button"
+            aria-label="Close modal"
             onClick={onClose}
             className="text-slate-400 hover:text-slate-700 transition-colors p-1.5 hover:bg-slate-200/60 rounded-lg cursor-pointer"
           >
@@ -313,7 +314,7 @@ export function PaymentModal({
             <button
               type="submit"
               disabled={isSubmitting}
-              className="flex items-center justify-center gap-2 px-5 py-2 bg-orange-600 hover:bg-orange-700 text-white font-semibold rounded-lg shadow-xs transition-all disabled:opacity-50 text-sm cursor-pointer"
+              className="flex items-center justify-center gap-2 px-5 py-2 bg-orange-600 hover:bg-orange-700 text-white font-semibold rounded-lg shadow-xs transition-colors disabled:opacity-50 text-sm cursor-pointer"
             >
               {isSubmitting ? (
                 <>

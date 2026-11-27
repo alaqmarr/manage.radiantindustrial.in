@@ -84,7 +84,7 @@ export default async function ProductsPage(props: { searchParams: Promise<{ sear
             <ExcelImportButton />
             <Link
               href="/products/new"
-              className="flex items-center gap-2 px-4 py-2 bg-orange-600 hover:bg-orange-700 text-white text-sm font-semibold rounded-lg shadow-xs transition-all"
+              className="flex items-center gap-2 px-4 py-2 bg-orange-600 hover:bg-orange-700 text-white text-sm font-semibold rounded-lg shadow-xs transition-colors"
             >
               <Plus className="w-4 h-4 text-white" />
               <span className="text-white">Add Product</span>

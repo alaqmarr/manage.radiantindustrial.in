@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import { useRouter } from "next/navigation"
 import { recordManualPayment, recordPayment, recordBulkPayment } from "@/app/actions/payment"
 import { X, Check, Loader2 } from "lucide-react"
@@ -18,6 +18,14 @@ export function TransactionModal({
 }: any) {
   const router = useRouter()
   const [isSubmitting, setIsSubmitting] = useState(false)
+
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape" && !isSubmitting) onClose()
+    }
+    window.addEventListener("keydown", handleKeyDown)
+    return () => window.removeEventListener("keydown", handleKeyDown)
+  }, [isSubmitting, onClose])
 
   const [category, setCategory] = useState(initialDefaults?.category || "manual")
   const [type, setType] = useState<"IN" | "OUT">(
@@ -147,16 +155,29 @@ export function TransactionModal({
   const labelClass = "block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1"
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 bg-slate-900/50 backdrop-blur-xs">
-      <div className="bg-white border border-slate-200 rounded-2xl shadow-2xl w-full max-w-lg overflow-hidden flex flex-col max-h-[90vh]">
+    <div
+      className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 bg-slate-900/50 backdrop-blur-xs"
+      onClick={() => !isSubmitting && onClose()}
+    >
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="transaction-modal-title"
+        className="bg-white border border-slate-200 rounded-2xl shadow-2xl w-full max-w-lg overflow-hidden flex flex-col max-h-[90vh]"
+        onClick={(e) => e.stopPropagation()}
+      >
         <div className="flex items-center justify-between p-5 border-b border-slate-100 bg-slate-50">
           <div>
-            <h2 className="text-lg font-bold text-slate-900">Record Ledger Transaction</h2>
+            <h2 id="transaction-modal-title" className="text-lg font-bold text-slate-900">
+              Record Ledger Transaction
+            </h2>
             <p className="text-xs text-slate-500 mt-0.5">
               Log incoming client collections, vendor payments, loans, or manual entries.
             </p>
           </div>
           <button
+            type="button"
+            aria-label="Close modal"
             onClick={onClose}
             className="text-slate-400 hover:text-slate-700 transition-colors p-1"
           >

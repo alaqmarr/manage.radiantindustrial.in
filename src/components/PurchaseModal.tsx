@@ -345,10 +345,15 @@ export function PurchaseModal({
     <div className="fixed inset-0 z-50 flex flex-col items-center justify-center p-4">
       <div className="absolute inset-0 bg-slate-900/50 backdrop-blur-xs" onClick={handleClose} />
 
-      <div className="bg-white w-full max-w-4xl max-h-[90vh] flex flex-col rounded-2xl border border-slate-200 shadow-2xl relative z-10 overflow-hidden">
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="purchase-modal-title"
+        className="bg-white w-full max-w-4xl max-h-[90vh] flex flex-col rounded-2xl border border-slate-200 shadow-2xl relative z-10 overflow-hidden"
+      >
         <div className="flex items-center justify-between p-6 border-b border-slate-100 bg-slate-50">
           <div>
-            <h3 className="text-lg font-bold text-slate-900">
+            <h3 id="purchase-modal-title" className="text-lg font-bold text-slate-900">
               {isEditing ? "Edit Direct Purchase" : "Record Direct Purchase"}
             </h3>
             <p className="text-xs text-slate-500 mt-0.5">
@@ -358,6 +363,8 @@ export function PurchaseModal({
             </p>
           </div>
           <button
+            type="button"
+            aria-label="Close modal"
             onClick={handleClose}
             className="text-slate-400 hover:text-slate-700 transition-colors p-2 hover:bg-slate-100 rounded-lg"
           >
@@ -564,9 +571,10 @@ export function PurchaseModal({
             Cancel
           </button>
           <button
+            type="button"
             onClick={handleSubmit}
             disabled={isSubmitting || items.length === 0}
-            className="flex items-center gap-2 px-6 py-2 bg-orange-600 hover:bg-orange-700 text-white font-semibold text-sm rounded-xl transition-all disabled:opacity-50"
+            className="flex items-center gap-2 px-6 py-2 bg-orange-600 hover:bg-orange-700 text-white font-semibold text-sm rounded-xl transition-colors disabled:opacity-50"
           >
             {isSubmitting ? (
               <Loader2 className="w-4 h-4 animate-spin text-white" />

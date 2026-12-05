@@ -38,6 +38,14 @@ export interface GlobalSearchResults {
     gstNumber: string | null
     location: string | null
   }[]
+  proformaInvoices: {
+    id: string
+    piNumber: string | null
+    status: string
+    totalAmount: number
+    totalGst: number
+    client: { name: string }
+  }[]
 }
 
 export async function globalSearchAction(query: string): Promise<GlobalSearchResults> {
@@ -92,7 +100,18 @@ export async function globalSearchAction(query: string): Promise<GlobalSearchRes
       }
     : {}
 
-  const [quotations, purchaseOrders, products, clients, suppliers] = await Promise.all([
+  const proformaWhere = q
+    ? {
+        OR: [
+          { id: { contains: q } },
+          { piNumber: { contains: q } },
+          { clientPoRef: { contains: q } },
+          { client: { name: { contains: q } } },
+        ],
+      }
+    : {}
+
+  const [quotations, purchaseOrders, products, clients, suppliers, proformaInvoices] = await Promise.all([
     prisma.quotation.findMany({
       where: quotationWhere,
       orderBy: { updatedAt: "desc" },
@@ -157,6 +176,19 @@ export async function globalSearchAction(query: string): Promise<GlobalSearchRes
         location: true,
       },
     }),
+    prisma.proformaInvoice.findMany({
+      where: proformaWhere,
+      orderBy: { updatedAt: "desc" },
+      take: q ? 5 : 3,
+      select: {
+        id: true,
+        piNumber: true,
+        status: true,
+        totalAmount: true,
+        totalGst: true,
+        client: { select: { name: true } },
+      },
+    }),
   ])
 
   return {
@@ -165,6 +197,7 @@ export async function globalSearchAction(query: string): Promise<GlobalSearchRes
     products,
     clients,
     suppliers,
+    proformaInvoices,
   }
 }
 

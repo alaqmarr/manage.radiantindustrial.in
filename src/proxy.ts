@@ -6,6 +6,6 @@ export default NextAuth(authConfig).auth
 
 export const config = {
   matcher: [
-    "/((?!api|_next/static|_next/image|favicon.ico|login|setup|vendor-quote|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)",
+    "/((?!api|_next/static|_next/image|favicon.ico|login|setup|vendor-quote|proforma-share|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)",
   ],
 }

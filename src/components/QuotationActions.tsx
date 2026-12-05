@@ -14,6 +14,7 @@ import {
 import { QuotationOrderConfirmModal } from "./QuotationOrderConfirmModal"
 import { ConfirmDeleteModal } from "./ConfirmDeleteModal"
 import { SmartMultiPoModal } from "./SmartMultiPoModal"
+import { GenerateProformaButton } from "./GenerateProformaButton"
 
 export function QuotationActions({ 
   quotation, 
@@ -346,6 +347,7 @@ export function QuotationActions({
             )}
           </>
         )}
+        <GenerateProformaButton quotation={quotation} />
         <button 
           onClick={handleExportExcel}
           className="flex items-center gap-1.5 px-3.5 py-2 bg-white hover:bg-slate-50 text-slate-700 text-xs font-medium rounded-lg transition-colors border border-slate-200 shadow-xs"

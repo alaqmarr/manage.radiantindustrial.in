@@ -118,19 +118,20 @@ model Supplier {
 }
 
 model Client {
-  id            String                     @id
-  name          String
-  contact       String?
-  email         String?
-  gstNumber     String?
-  location      String?
-  address       String?
-  creditBalance Int                        @default(0) // paise
-  quotations    Quotation[]
-  cocs          CertificateOfConformance[]
-  createdAt     DateTime                   @default(now())
-  updatedAt     DateTime                   @updatedAt
-  payments      Payment[]
+  id               String                     @id
+  name             String
+  contact          String?
+  email            String?
+  gstNumber        String?
+  location         String?
+  address          String?
+  creditBalance    Int                        @default(0) // paise
+  quotations       Quotation[]
+  proformaInvoices ProformaInvoice[]
+  cocs             CertificateOfConformance[]
+  createdAt        DateTime                   @default(now())
+  updatedAt        DateTime                   @updatedAt
+  payments         Payment[]
 }
 
 model Product {
@@ -156,6 +157,7 @@ model Product {
   goodsReceiptItems   GoodsReceiptItem[]
   priceHistory        PriceHistory[]
   cocItems            CocItem[]
+  proformaItems       ProformaInvoiceItem[]
   createdAt           DateTime            @default(now())
   updatedAt           DateTime            @updatedAt
 
@@ -163,24 +165,26 @@ model Product {
 }
 
 model Quotation {
-  id             String                     @id
-  prNo           String?
-  rfqNo          String?
-  status         String                     @default("DRAFT") // DRAFT, PENDING, ACCEPTED, REJECTED
-  paymentStatus  String                     @default("UNPAID") // UNPAID, PARTIALLY_PAID, PAID
-  paymentDueDate DateTime?
-  amountPaid     Int                        @default(0) // paise
-  totalAmount    Int // paise (excluding GST)
-  totalGst       Int // paise
-  clientId       String
-  client         Client                     @relation(fields: [clientId], references: [id])
-  items          QuotationItem[]
-  payments       Payment[]
-  cocs           CertificateOfConformance[]
-  purchases      Purchase[]
-  purchaseOrders PurchaseOrder[]
-  createdAt      DateTime                   @default(now())
-  updatedAt      DateTime                   @updatedAt
+  id               String                     @id
+  prNo             String?
+  rfqNo            String?
+  status           String                     @default("DRAFT") // DRAFT, PENDING, ACCEPTED, REJECTED
+  paymentStatus    String                     @default("UNPAID") // UNPAID, PARTIALLY_PAID, PAID
+  paymentDueDate   DateTime?
+  paymentTerms     String? // Payment terms carried to Proforma Invoice (compulsory on Proforma)
+  amountPaid       Int                        @default(0) // paise
+  totalAmount      Int // paise (excluding GST)
+  totalGst         Int // paise
+  clientId         String
+  client           Client                     @relation(fields: [clientId], references: [id])
+  items            QuotationItem[]
+  payments         Payment[]
+  cocs             CertificateOfConformance[]
+  proformaInvoices ProformaInvoice[]
+  purchases        Purchase[]
+  purchaseOrders   PurchaseOrder[]
+  createdAt        DateTime                   @default(now())
+  updatedAt        DateTime                   @updatedAt
 
   @@index([clientId])
   @@index([status])
@@ -486,4 +490,48 @@ model ObligationAda {
   date      DateTime @default(now())
   notes     String?
   createdAt DateTime @default(now())
+}
+
+model ProformaInvoice {
+  id            String                @id
+  piNumber      String?               @unique
+  publicToken   String?               @unique
+  status        String                @default("ISSUED") // DRAFT, ISSUED, PAID, CANCELLED
+  clientId      String
+  client        Client                @relation(fields: [clientId], references: [id])
+  quotationId   String?
+  quotation     Quotation?            @relation(fields: [quotationId], references: [id], onDelete: SetNull)
+  clientPoRef   String?
+  paymentTerms  String // Compulsory payment terms
+  deliveryTerms String?
+  validUntil    DateTime?
+  notes         String?
+  issueDate     DateTime              @default(now())
+  totalAmount   Int // paise (excluding GST)
+  totalGst      Int // paise
+  items         ProformaInvoiceItem[]
+  createdAt     DateTime              @default(now())
+  updatedAt     DateTime              @updatedAt
+
+  @@index([clientId])
+  @@index([quotationId])
+  @@index([publicToken])
+}
+
+model ProformaInvoiceItem {
+  id                String          @id @default(cuid())
+  proformaId        String
+  proforma          ProformaInvoice @relation(fields: [proformaId], references: [id], onDelete: Cascade)
+  productId         String
+  product           Product         @relation(fields: [productId], references: [id])
+  quantity          Float
+  unitPrice         Int // paise (selling price per unit)
+  gstRate           Float
+  comment           String?
+  itemDescription   String?
+  itemSpecification String?
+  itemUnit          String?
+
+  @@index([proformaId])
+  @@index([productId])
 }

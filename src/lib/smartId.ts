@@ -272,6 +272,64 @@ export async function generateSmartCocId(
 }
 
 /**
+ * Generates an ascending smart Proforma Invoice ID & Number for a client:
+ * e.g., id: "wco-pi-1", piNumber: "WCO-PI-1"
+ */
+export async function generateSmartProformaId(
+  clientId: string
+): Promise<{ id: string; piNumber: string }> {
+  const client = await prisma.client.findUnique({
+    where: { id: clientId },
+    select: { name: true },
+  })
+
+  const initials = getCompanyInitials(client?.name || "", "cli")
+  const prefix = `${initials}-pi-`
+
+  const [clientPiCount, matchingPis] = await Promise.all([
+    prisma.proformaInvoice.count({ where: { clientId } }),
+    prisma.proformaInvoice.findMany({
+      where: {
+        OR: [
+          { id: { startsWith: prefix } },
+          { piNumber: { startsWith: prefix.toUpperCase() } },
+        ],
+      },
+      select: { id: true, piNumber: true },
+    }),
+  ])
+
+  const maxById = extractMaxSequence(
+    matchingPis.map((p) => p.id),
+    prefix
+  )
+  const maxByNum = extractMaxSequence(
+    matchingPis.map((p) => p.piNumber),
+    prefix
+  )
+  let nextNum = Math.max(clientPiCount, maxById, maxByNum) + 1
+
+  while (true) {
+    const candidateId = `${prefix}${nextNum}`
+    const candidatePiNum = candidateId.toUpperCase()
+    const [existsId, existsNum] = await Promise.all([
+      prisma.proformaInvoice.findUnique({
+        where: { id: candidateId },
+        select: { id: true },
+      }),
+      prisma.proformaInvoice.findUnique({
+        where: { piNumber: candidatePiNum },
+        select: { id: true },
+      }),
+    ])
+    if (!existsId && !existsNum) {
+      return { id: candidateId, piNumber: candidatePiNum }
+    }
+    nextNum++
+  }
+}
+
+/**
  * Generates an ascending smart Direct Purchase ID for a supplier:
  * e.g., "wco-pur-1"
  */

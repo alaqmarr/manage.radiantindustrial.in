@@ -25,6 +25,7 @@ import {
   PanelLeftClose,
   PanelLeftOpen,
   X,
+  Receipt,
 } from "lucide-react"
 import { signOut } from "next-auth/react"
 import { getSidebarBadgesAction, type SidebarBadges } from "@/app/actions/search"
@@ -42,6 +43,7 @@ const menuGroups = [
     label: "Sales & Quotations",
     items: [
       { icon: FileText, label: "Quotations", href: "/quotations" },
+      { icon: Receipt, label: "Proforma Invoices", href: "/proforma-invoices" },
       { icon: Award, label: "Certificates (COC)", href: "/cocs" },
       { icon: Users, label: "Clients", href: "/clients" },
       { icon: Mail, label: "Email Templates", href: "/emails" },

@@ -105,3 +105,17 @@ export async function deletePurchaseOrders(ids: string[]) {
     return { success: false, error: e.message }
   }
 }
+
+export async function deleteProformaInvoicesBatch(ids: string[]) {
+  const session = await auth()
+  if (!session?.user) return { success: false, error: 'Unauthorized' }
+
+  try {
+    await prisma.proformaInvoice.deleteMany({ where: { id: { in: ids } } })
+    revalidatePath('/proforma-invoices')
+    revalidatePath('/quotations')
+    return { success: true }
+  } catch (e: any) {
+    return { success: false, error: e.message }
+  }
+}

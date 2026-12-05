@@ -18,6 +18,7 @@ import {
   LogOut,
   ChevronDown,
   Menu,
+  Receipt,
 } from "lucide-react"
 import { signOut } from "next-auth/react"
 import { MOBILE_NAV_OPEN_EVENT } from "./Sidebar"
@@ -25,6 +26,7 @@ import { MOBILE_NAV_OPEN_EVENT } from "./Sidebar"
 const routeTitles: Record<string, { title: string; subtitle: string }> = {
   "/": { title: "Executive Overview", subtitle: "Real-time commercial & supply chain performance" },
   "/quotations": { title: "Client Quotations", subtitle: "Manage commercial offers, pricing margins & PO conversions" },
+  "/proforma-invoices": { title: "Proforma Invoices", subtitle: "Issue GST proforma invoices with compulsory payment terms & shareable PDFs" },
   "/purchase-orders": { title: "Purchase Orders", subtitle: "Track vendor orders, fulfillment & quotation links" },
   "/rfq": { title: "Vendor RFQs", subtitle: "Request for Quotations & supplier inquiry management" },
   "/products": { title: "Product Catalog", subtitle: "Master inventory, cost prices, selling prices & price history" },
@@ -145,6 +147,13 @@ export function TopBar() {
                   className="flex items-center gap-3 w-full px-3 py-2 text-sm text-slate-700 hover:bg-orange-50 hover:text-orange-700 rounded-lg transition-colors text-left font-medium cursor-pointer"
                 >
                   <FileText className="w-4 h-4 text-orange-600" /> New Client Quotation
+                </button>
+                <button
+                  role="menuitem"
+                  onClick={() => handleAction("/proforma-invoices/new")}
+                  className="flex items-center gap-3 w-full px-3 py-2 text-sm text-slate-700 hover:bg-orange-50 hover:text-orange-700 rounded-lg transition-colors text-left font-medium cursor-pointer"
+                >
+                  <Receipt className="w-4 h-4 text-amber-600" /> New Proforma Invoice
                 </button>
                 <button
                   role="menuitem"

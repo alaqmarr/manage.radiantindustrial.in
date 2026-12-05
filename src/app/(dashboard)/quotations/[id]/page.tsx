@@ -68,6 +68,18 @@ export default async function QuotationViewPage({ params }: { params: Promise<{ 
       cocs: {
         orderBy: { createdAt: "desc" },
       },
+      proformaInvoices: {
+        orderBy: { createdAt: "desc" },
+        select: {
+          id: true,
+          piNumber: true,
+          status: true,
+          paymentTerms: true,
+          issueDate: true,
+          totalAmount: true,
+          totalGst: true,
+        },
+      },
     },
   })
 
@@ -405,6 +417,55 @@ export default async function QuotationViewPage({ params }: { params: Promise<{ 
                 ))}
               </div>
             )}
+
+            {/* Linked Proforma Invoices */}
+            <div className="mt-4 pt-4 border-t border-slate-100">
+              <div className="flex items-center justify-between mb-2">
+                <h3 className="text-xs font-bold uppercase tracking-wider text-slate-700">
+                  Proforma Invoices ({quotation.proformaInvoices.length})
+                </h3>
+                <Link
+                  href={`/proforma-invoices/new?quotationId=${quotation.id}`}
+                  className="text-xs font-semibold text-orange-600 hover:text-orange-700"
+                >
+                  + Custom PI
+                </Link>
+              </div>
+              {quotation.proformaInvoices.length === 0 ? (
+                <p className="text-[11px] text-slate-500">
+                  No Proforma Invoice issued yet. Click{" "}
+                  <strong>1-Click Proforma PDF</strong> above to generate &amp; share.
+                </p>
+              ) : (
+                <div className="space-y-2">
+                  {quotation.proformaInvoices.map((pi) => (
+                    <Link
+                      key={pi.id}
+                      href={`/proforma-invoices/${pi.id}`}
+                      className="flex items-center justify-between p-2.5 rounded-lg border border-amber-200 bg-amber-50/40 hover:border-amber-300 hover:bg-amber-50 transition-colors group"
+                    >
+                      <div className="min-w-0">
+                        <div className="text-xs font-mono font-bold text-slate-900 group-hover:text-orange-700 flex items-center gap-1">
+                          #{pi.piNumber || formatShortId(pi.id)}
+                          <ExternalLink className="w-3 h-3 opacity-50" />
+                        </div>
+                        <div className="text-[11px] text-slate-500 truncate max-w-[180px]">
+                          {pi.paymentTerms}
+                        </div>
+                      </div>
+                      <div className="text-right shrink-0">
+                        <div className="text-xs font-mono font-bold text-slate-900">
+                          {formatRupee(pi.totalAmount + pi.totalGst)}
+                        </div>
+                        <span className="text-[10px] font-bold uppercase text-amber-800">
+                          {pi.status}
+                        </span>
+                      </div>
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </div>
           </div>
         </div>
       </div>

@@ -161,6 +161,7 @@ export async function createQuotation(data: {
   clientId: string
   prNo?: string
   rfqNo?: string
+  paymentTerms?: string
   status: string // DRAFT or PENDING
   saveSellingPricesToCatalog?: boolean
   items: QuotationItemData[]
@@ -197,6 +198,7 @@ export async function createQuotation(data: {
         clientId: data.clientId,
         prNo: data.prNo || null,
         rfqNo: data.rfqNo || null,
+        paymentTerms: data.paymentTerms?.trim() || null,
         status: data.status,
         totalAmount,
         totalGst,
@@ -237,6 +239,7 @@ export async function upsertDraftQuotation(data: {
   clientId: string
   prNo?: string
   rfqNo?: string
+  paymentTerms?: string
   status?: string
   expectedUpdatedAt?: Date
   saveSellingPricesToCatalog?: boolean
@@ -288,6 +291,7 @@ export async function upsertDraftQuotation(data: {
           clientId: data.clientId,
           prNo: data.prNo || null,
           rfqNo: data.rfqNo || null,
+          paymentTerms: data.paymentTerms?.trim() || null,
           status: finalStatus,
           totalAmount,
           totalGst,
@@ -325,6 +329,7 @@ export async function upsertDraftQuotation(data: {
             clientId: data.clientId,
             prNo: data.prNo || null,
             rfqNo: data.rfqNo || null,
+            paymentTerms: data.paymentTerms?.trim() || null,
             status: finalStatus,
             totalAmount,
             totalGst,

@@ -22,6 +22,7 @@ import { BatchDeleteButton } from "@/components/selection/BatchDeleteButton"
 import { deleteQuotations } from "@/app/actions/batchDelete"
 import { SearchBar } from "@/components/SearchBar"
 import { QuotationStatusBadge } from "@/components/QuotationStatusBadge"
+import { GenerateProformaButton } from "@/components/GenerateProformaButton"
 
 export const metadata: Metadata = {
   title: "Client Quotations",
@@ -71,6 +72,10 @@ export default async function QuotationsPage(props: {
       },
       cocs: {
         select: { id: true },
+      },
+      proformaInvoices: {
+        select: { id: true, piNumber: true },
+        orderBy: { createdAt: "desc" },
       },
     },
   })
@@ -487,6 +492,17 @@ export default async function QuotationsPage(props: {
                                     <ShieldCheck className="w-3 h-3" /> COC
                                   </Link>
                                 )}
+
+                                {quote.proformaInvoices.map((pi) => (
+                                  <Link
+                                    key={pi.id}
+                                    href={`/proforma-invoices/${pi.id}`}
+                                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-mono font-semibold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100"
+                                    title="View Proforma Invoice"
+                                  >
+                                    PI #{pi.piNumber || formatShortId(pi.id)}
+                                  </Link>
+                                ))}
                               </div>
                             </td>
                             <td className="px-4 py-3.5">
@@ -524,6 +540,7 @@ export default async function QuotationsPage(props: {
                             </td>
                             <td className="px-4 py-3.5 text-right">
                               <div className="flex items-center justify-end gap-1.5">
+                                <GenerateProformaButton quotation={quote} variant="compact" />
                                 <Link
                                   href={`/quotations/${quote.id}`}
                                   className="text-xs font-semibold text-slate-700 hover:text-orange-700 bg-slate-100 hover:bg-orange-50 px-2.5 py-1.5 rounded-md transition-colors"

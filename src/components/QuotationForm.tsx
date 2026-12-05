@@ -163,6 +163,7 @@ export function QuotationForm({
   const [selectedClientId, setSelectedClientId] = useState(initialData?.clientId || "")
   const [prNo, setPrNo] = useState(initialData?.prNo || "")
   const [rfqNo, setRfqNo] = useState(initialData?.rfqNo || "")
+  const [paymentTerms, setPaymentTerms] = useState(initialData?.paymentTerms || "")
   const [items, setItems] = useState<QuotationLineItem[]>(() =>
     (initialData?.items || []).map((item: any, idx: number) => {
       const catalogMatch = products.find((p) => p.id === item.product?.id)
@@ -1079,6 +1080,7 @@ export function QuotationForm({
         clientId: selectedClientId,
         prNo,
         rfqNo,
+        paymentTerms,
         status,
         saveSellingPricesToCatalog,
         expectedUpdatedAt: expectedUpdatedAt.current,
@@ -1448,6 +1450,40 @@ export function QuotationForm({
               className="w-full bg-white border border-slate-300 rounded-lg px-3.5 py-2 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-600"
             />
           </div>
+        </div>
+
+        <div className="mt-4 pt-4 border-t border-slate-100">
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+            <label className="block text-xs font-bold uppercase tracking-wider text-slate-600">
+              Payment Terms{" "}
+              <span className="text-[11px] font-semibold normal-case text-slate-400">
+                (Optional for Quote · Compulsory when generating Proforma Invoice)
+              </span>
+            </label>
+            <div className="flex flex-wrap gap-1.5">
+              {["100% Advance against Proforma Invoice", "50% Advance, 50% Prior to Dispatch", "Net 15 Days", "Net 30 Days"].map((preset) => (
+                <button
+                  key={preset}
+                  type="button"
+                  onClick={() => setPaymentTerms(preset)}
+                  className={`px-2 py-0.5 rounded text-[11px] font-medium border transition-colors cursor-pointer ${
+                    paymentTerms === preset
+                      ? "bg-orange-50 text-orange-700 border-orange-300"
+                      : "bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100"
+                  }`}
+                >
+                  {preset}
+                </button>
+              ))}
+            </div>
+          </div>
+          <input
+            value={paymentTerms}
+            onChange={(e) => setPaymentTerms(e.target.value)}
+            type="text"
+            placeholder="e.g. 100% Advance against Proforma Invoice"
+            className="w-full bg-white border border-slate-300 rounded-lg px-3.5 py-2 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-600"
+          />
         </div>
       </div>
 

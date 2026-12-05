@@ -20,6 +20,7 @@ import {
   Clock,
   Award,
   Settings,
+  Receipt,
 } from "lucide-react"
 import { globalSearchAction, type GlobalSearchResults } from "@/app/actions/search"
 import { formatRupee, formatShortId } from "@/lib/utils"
@@ -206,6 +207,48 @@ export function CommandPalette() {
             </Command.Group>
           )}
 
+          {/* Live Entity Group: Proforma Invoices */}
+          {results && results.proformaInvoices && results.proformaInvoices.length > 0 && (
+            <Command.Group
+              heading={query.trim() ? "Matching Proforma Invoices" : "Recent Proforma Invoices"}
+              className="px-2 py-1.5 text-[11px] font-bold text-slate-400 uppercase tracking-wider mt-1"
+            >
+              {results.proformaInvoices.map((pi) => (
+                <Command.Item
+                  key={`pi-${pi.id}`}
+                  value={`proforma invoice pi ${pi.id} ${pi.piNumber || ""} ${formatShortId(pi.id)} ${pi.client.name} ${pi.status} ${query}`}
+                  onSelect={() => runCommand(() => router.push(`/proforma-invoices/${pi.id}`))}
+                  className="flex items-center justify-between gap-3 px-3 py-2.5 rounded-lg text-sm text-slate-700 hover:bg-amber-50/80 hover:text-amber-900 cursor-pointer transition-colors aria-selected:bg-amber-50/80 aria-selected:text-amber-900 group"
+                >
+                  <div className="flex items-center gap-3 min-w-0">
+                    <Receipt className="w-4 h-4 text-amber-600 shrink-0" />
+                    <div className="flex items-center gap-2 min-w-0">
+                      <span className="font-mono font-bold text-xs text-slate-900">
+                        #{pi.piNumber || formatShortId(pi.id)}
+                      </span>
+                      <span className="font-semibold text-slate-800 truncate">
+                        {pi.client.name}
+                      </span>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-2 shrink-0">
+                    <span
+                      className={`text-[10px] font-bold px-1.5 py-0.5 rounded border ${getStatusStyle(
+                        pi.status
+                      )}`}
+                    >
+                      {pi.status}
+                    </span>
+                    <span className="font-mono text-xs font-bold text-slate-700">
+                      {formatRupee(pi.totalAmount + pi.totalGst)}
+                    </span>
+                    <ArrowUpRight className="w-3.5 h-3.5 text-slate-400 group-aria-selected:text-amber-700" />
+                  </div>
+                </Command.Item>
+              ))}
+            </Command.Group>
+          )}
+
           {/* Live Entity Group: Purchase Orders */}
           {results && results.purchaseOrders.length > 0 && (
             <Command.Group
@@ -361,6 +404,14 @@ export function CommandPalette() {
               <span>Create New Quotation</span>
             </Command.Item>
             <Command.Item
+              value="create new proforma invoice pi pdf"
+              onSelect={() => runCommand(() => router.push("/proforma-invoices/new"))}
+              className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-slate-700 hover:bg-orange-50 hover:text-orange-700 cursor-pointer transition-colors aria-selected:bg-orange-50 aria-selected:text-orange-700 font-medium"
+            >
+              <Receipt className="w-4 h-4 text-amber-600" />
+              <span>Create Proforma Invoice</span>
+            </Command.Item>
+            <Command.Item
               value="create purchase order po vendor order"
               onSelect={() => runCommand(() => router.push("/purchase-orders/new"))}
               className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-slate-700 hover:bg-orange-50 hover:text-orange-700 cursor-pointer transition-colors aria-selected:bg-orange-50 aria-selected:text-orange-700 font-medium"
@@ -413,6 +464,14 @@ export function CommandPalette() {
             >
               <FileText className="w-4 h-4 text-slate-500" />
               <span>All Quotations</span>
+            </Command.Item>
+            <Command.Item
+              value="navigate proforma invoices billing pi"
+              onSelect={() => runCommand(() => router.push("/proforma-invoices"))}
+              className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-slate-700 hover:bg-slate-100 cursor-pointer transition-colors aria-selected:bg-slate-100 font-medium"
+            >
+              <Receipt className="w-4 h-4 text-slate-500" />
+              <span>Proforma Invoices</span>
             </Command.Item>
             <Command.Item
               value="navigate all purchase orders pos"

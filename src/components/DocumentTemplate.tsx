@@ -19,7 +19,7 @@ export function buildSmartPdfFilename({
   referenceNo,
   date,
 }: {
-  docType: "Quotation" | "PurchaseOrder" | "RFQ" | "COC"
+  docType: "Quotation" | "PurchaseOrder" | "RFQ" | "COC" | "ProformaInvoice"
   docNumber: string
   partyName?: string | null
   referenceNo?: string | null
@@ -166,7 +166,12 @@ export function DocumentPrintPortal({
 }
 
 export type CorporateDocumentProps = {
-  docType: "QUOTATION" | "PURCHASE ORDER" | "REQUEST FOR QUOTATION" | "CERTIFICATE OF CONFORMANCE"
+  docType:
+    | "QUOTATION"
+    | "PROFORMA INVOICE"
+    | "PURCHASE ORDER"
+    | "REQUEST FOR QUOTATION"
+    | "CERTIFICATE OF CONFORMANCE"
   docNumber: string
   date: Date | string
   filename?: string
@@ -204,6 +209,7 @@ export type CorporateDocumentProps = {
     heading: string
     text: string
   } | null
+  paymentTerms?: string | null
   showBankDetails?: boolean
 }
 
@@ -228,6 +234,7 @@ export const CorporateDocumentTemplate = React.forwardRef<HTMLDivElement, Corpor
       rows,
       totals,
       notesBox,
+      paymentTerms,
       showBankDetails = false,
     },
     ref
@@ -606,7 +613,7 @@ export const CorporateDocumentTemplate = React.forwardRef<HTMLDivElement, Corpor
         </table>
 
         {/* 5. Totals + Amount in Words + Notes / Bank Details */}
-        {(totals || notesBox || hasBankDetails) && (
+        {(totals || notesBox || paymentTerms || hasBankDetails) && (
           <table
             className="doc-avoid-break"
             width="100%"
@@ -622,6 +629,35 @@ export const CorporateDocumentTemplate = React.forwardRef<HTMLDivElement, Corpor
                   valign="top"
                   style={{ paddingRight: totals ? "18px" : "0" }}
                 >
+                  {paymentTerms && (
+                    <div
+                      style={{
+                        padding: "9px 14px",
+                        backgroundColor: "#fff7ed",
+                        border: "1px solid #fed7aa",
+                        borderLeft: "3px solid #ea580c",
+                        borderRadius: "6px",
+                        marginBottom: "10px",
+                      }}
+                    >
+                      <div
+                        style={{
+                          fontSize: "9.5px",
+                          textTransform: "uppercase",
+                          color: "#c2410c",
+                          fontWeight: 800,
+                          letterSpacing: "0.5px",
+                          marginBottom: "2px",
+                        }}
+                      >
+                        Payment Terms
+                      </div>
+                      <div style={{ fontSize: "11.5px", fontWeight: 700, color: "#0f172a", whiteSpace: "pre-wrap" }}>
+                        {paymentTerms}
+                      </div>
+                    </div>
+                  )}
+
                   {totals && (
                     <div
                       style={{
